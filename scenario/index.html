@@ -1,48 +1,214 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Сценарий экскурсии — фрагмент</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сценарий панорамной экскурсии — фрагмент</title>
 <style>
-body{margin:0;font:15px/1.65 Georgia,serif;background:#f4f1ec;color:#1c1c1c;padding:26px 18px}
-.w{max-width:660px;margin:0 auto}h1{font-size:20px;line-height:1.3;margin:0 0 6px}
-.meta{font:11px/1.6 Arial,sans-serif;color:#6b6b6b;margin-bottom:18px}
-.meta em{background:#f4ece0;font-style:normal;padding:1px 4px}
-.route{display:flex;gap:5px;margin:18px 0 8px;flex-wrap:wrap}
-.dot{width:34px;height:34px;border:1px solid #bbb;background:#fff;border-radius:50%;font:12px Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.dot.on{background:#16233b;color:#fff;border-color:#16233b}
-.bar{height:6px;background:#ddd;border-radius:3px;overflow:hidden;margin-bottom:4px}
-.bar i{display:block;height:100%;width:0;background:#16233b;transition:width .3s}
-.tm{font:11px Arial;color:#777;margin-bottom:22px}
-.shot{display:flex;gap:16px;background:#fff;border:1px solid #e2ddd2;border-radius:6px;padding:16px}
-.col{width:150px;flex:none;font:11px/1.55 Arial;color:#555;border-left:2px solid #e6ddcd;padding-left:10px}
-.col b{display:block;font-size:9px;letter-spacing:.1em;color:#1c1c1c;margin-bottom:2px}
-.txt{flex:1;font-size:15px;line-height:1.72}
-.txt mark{background:#f6efe2}
-.cnt{font:11px Arial;color:#999;margin-top:8px}
-footer{font:11px Arial;color:#999;margin-top:24px;border-top:1px solid #ddd;padding-top:10px}
-@media(max-width:520px){.shot{flex-direction:column}.col{width:auto}.route{gap:4px}.dot{width:30px;height:30px}}
-</style></head><body><div class="w">
-<h1>Панорамная экскурсия «[Школа]»</h1>
-<div class="meta">Испытание «От стратегического видения к системной трансформации» · 12–15 мин · 8 точек · экскурсовод — <em>[кто ведёт]</em> · 360° или видео</div>
-<div class="route" id="r"></div>
-<div class="bar"><i id="fill"></i></div>
-<div class="tm" id="tm">0:00 из 15:00</div>
-<div id="shot"></div>
-<footer>Фрагмент: 2 кадра из 8. Полный сценарий — маршрут, раскадровка, озвучка, карта критериев.</footer>
-</div><script>
-const P=[
-{t:'Точка обзора',s:'1:40',v:'Панорама со 2 этажа. Фото 2019 в углу, тот же ракурс.',p:'Панорама стоит, зритель поворачивает. Хотспот на площадку.',d:'Фото держится весь кадр.',x:'«Мы стоим там, откуда четыре года назад начался этот разговор. Слева площадка, где до 2022-го не было ничего, кроме плитки и лужи после дождя. В 2019-м мы записали главное: двор — не украшение, а первое место, где ребёнок учится договариваться, а не отвоёвывать. Поэтому первое решение было не про покрытие. Мы отказались от разового благоустройства и разбили работу на четыре года: сначала зоны, потом правила пользования, потом ответственные из классов. Каждый год сдавали по одному шагу и каждый год слышали, что не так. Сегодня здесь пять сценариев — от тихих игр до сборки конструктора, и ни один не написан взрослым в одиночку.»',n:158},
-{t:'Входная группа',s:'1:30',v:'Панорама входа, хотспот на пандус и на дверной доводчик.',p:'Движение от края к двери.',d:'Фото 2019: ступени без пандуса.',x:'Доступность мы начинали не с пандуса, а с вопроса: кто из детей перестал ходить на второй этаж? Оказалось — трое. Пандус был следствием, а не началом.',n:40},
-{t:'Класс',s:'1:50',v:'Панорама класса, хотспот на мобильные парты.',p:'Медленный поворот от доски к окнам.',d:'Фото 2019: ряды парт лицом к доске.',x:'Класс перестал быть помещением для слушания. Парты на колёсах, потому что за сорок минут урок меняет три формата. Это решение стоило нам двух лет споров на педсовете.',n:46},
-{t:'STEM-мастерская',s:'1:50',v:'Панорама мастерской, хотспот на верстак и шкаф расходников.',p:'Вход из коридора, звук инструмента.',d:'Фото 2020: подсобка с коробками.',x:'Мастерская появилась не потому, что нашлись деньги. Деньги нашлись потому, что мы доказали: половина выпускников не держала инструмента. <mark>Сейчас 6 из 10 девятиклассников проходят здесь минимум один модуль</mark>, и это не кружок, а часть расписания.',n:48},
-{t:'Библиотека',s:'1:30',v:'Панорама, хотспот на выдачу и на тихие места.',p:'Без движения, только подписи.',d:'Фото 2019: столы в читальном зале.',x:'Библиотека стала местом выбора: взять, спросить, остаться одному. Норму «тихо всегда» мы отменили — она мешала половине сценариев.',n:38},
-{t:'Столовая',s:'1:20',v:'Панорама линии раздачи и зала.',p:'Один поворот, без остановок.',d:'Фото 2019: очередь в одну линию.',x:'Здесь меняли не интерьер, а процесс: две линии раздачи вместо одной срезали очередь на восемь минут. Дети перестали приходить на второй перемене.',n:36},
-{t:'Спортзал',s:'1:30',v:'Панорама зала, хотспот на разметку.',p:'Неподвижно, звук зала.',d:'Фото 2019: разметка под один вид.',x:'Разметку сделали сменной, потому что зал простаивал три дня в неделю. Загрузка выросла с 40 до 78 процентов — это не про ремонт, это про расписание.',n:40},
-{t:'Возврат к обзору',s:'1:40',v:'Та же панорама, что в кадре 1, но с новой точки.',p:'Возврат, замедление.',d:'Фото 2026 рядом с 2019.',x:'Мы вернулись туда, откуда начали, и видим: следующий шаг — не объект. Следующий шаг — расписание, в котором все эти пространства работают на урок, а не на отчёт.',n:44}];
-const r=document.getElementById('r'),shot=document.getElementById('shot'),fill=document.getElementById('fill'),tm=document.getElementById('tm');
-let done=new Set();
-const secs=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
-P.forEach((p,i)=>{const d=document.createElement('button');d.className='dot';d.textContent=i+1;d.onclick=()=>open(i);r.appendChild(d)});
-function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function open(i){[...r.children].forEach((c,j)=>c.classList.toggle('on',j===i));done.add(i);
- const p=P[i];shot.innerHTML=`<div class="shot"><div class="col"><b>ВИЗУАЛ</b>${p.v}<div style="height:8px"></div><b>ПРИЁМ</b>${p.p}<div style="height:8px"></div><b>ДО/ПОСЛЕ</b>${p.d}</div><div class="txt">${p.x}<div class="cnt">${p.n} слов · ${p.s}</div></div></div>`;
- const tot=[...done].reduce((a,j)=>a+secs(P[j].s),0);fill.style.width=Math.min(100,tot/900*100)+'%';tm.textContent=fmt(tot)+' из 15:00';}
-open(0);</script></body></html>
+:root{
+  --ink:#1c1c1c; --navy:#16233b; --gold:#b8964f; --paper:#f4f1ec;
+  --line:#dcd5c7; --muted:#6b6459; --card:#fffdf9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.65 Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:34px 22px 70px}
+.kicker{font:10px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:34px;line-height:1.15;margin:10px 0 14px;font-weight:400;letter-spacing:-.01em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chips span{font:11px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff}
+.chips span b{color:var(--navy);font-weight:700}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start}
+
+/* маршрут */
+.route{position:sticky;top:18px}
+.route-head{display:flex;justify-content:space-between;align-items:baseline;
+  font:10px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.route-head b{font:13px/1 Arial,sans-serif;letter-spacing:0;color:var(--navy)}
+.rail{height:3px;background:#e3dccd;border-radius:2px;overflow:hidden;margin-bottom:16px}
+.rail i{display:block;height:100%;width:0;background:var(--navy);transition:width .35s ease}
+ol.list{list-style:none;margin:0;padding:0;counter-reset:none}
+ol.list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #e7e0d3;cursor:pointer}
+ol.list li:last-child{border-bottom:0}
+.num{flex:none;width:24px;height:24px;border:1px solid #c9c1b1;border-radius:50%;
+  font:11px/23px Arial,sans-serif;text-align:center;color:var(--muted);background:#fff}
+ol.list li.on .num{background:var(--navy);border-color:var(--navy);color:#fff}
+ol.list li.done .num{background:#eae3d4;border-color:#d6cdb9;color:var(--navy)}
+.tag{flex:1;min-width:0}
+.tag b{display:block;font:13px/1.35 Arial,sans-serif;color:var(--ink);font-weight:600}
+.tag small{font:11px/1.4 Arial,sans-serif;color:var(--muted)}
+.route-foot{margin-top:14px;font:11px/1.6 Arial,sans-serif;color:var(--muted)}
+
+/* кадр */
+.frame{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.pano{position:relative;height:300px;
+  background:
+    radial-gradient(120% 90% at 22% 18%,rgba(255,255,255,.16),transparent 60%),
+    linear-gradient(100deg,#232f47 0%,#2c3a55 38%,#20304a 68%,#141f33 100%);
+  overflow:hidden}
+.pano::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px}
+.pano::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 100% at 50% 50%,transparent 40%,rgba(0,0,0,.45) 100%)}
+.hs{position:absolute;width:14px;height:14px;border-radius:50%;border:1px solid #e6d3a6;
+  background:rgba(184,150,79,.35);box-shadow:0 0 0 6px rgba(184,150,79,.12);transform:translate(-50%,-50%)}
+.hs::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#e6d3a6}
+.pano-label{position:absolute;left:18px;bottom:14px;font:10px/1 Arial,sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;color:#c9b78e;z-index:2}
+.pano-id{position:absolute;right:18px;top:14px;font:11px/1 Arial,sans-serif;color:#9aa6bb;letter-spacing:.14em;z-index:2}
+.body{padding:26px 30px 30px}
+h2{font-size:22px;font-weight:400;margin:0 0 4px}
+.lead{font:11px/1.5 Arial,sans-serif;color:var(--muted);letter-spacing:.04em;margin-bottom:18px}
+.text{font-size:17px;line-height:1.78}
+.text mark{background:#f3e9d6;padding:0 2px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:24px}
+.meta div{background:#fff;padding:12px 14px}
+.meta b{display:block;font:9px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:5px}
+.meta p{margin:0;font:12px/1.55 Arial,sans-serif;color:#3a352c}
+footer{margin-top:26px;font:11px/1.7 Arial,sans-serif;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:12px}
+
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr;gap:20px}
+  .route{position:static}
+  ol.list{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  ol.list li{border:0;padding:0;flex-direction:column;align-items:center;gap:4px}
+  .tag{text-align:center}
+  .tag b{font-size:10px;line-height:1.25;font-weight:600}
+  .tag small{display:none}
+  .pano{height:210px}
+  .body{padding:20px}
+  h1{font-size:26px}
+  .text{font-size:16px}
+  .meta{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Испытание «От стратегического видения к системной трансформации»</div>
+  <h1>Панорамная экскурсия «Школа года»</h1>
+  <div class="chips">
+    <span><b>8</b> точек маршрута</span>
+    <span><b>12–15</b> минут</span>
+    <span>360° или видео</span>
+    <span>ведущий — учитель или ученик</span>
+  </div>
+
+  <div class="grid">
+    <aside class="route">
+      <div class="route-head"><span>Маршрут</span><b id="total">0:00 / 15:00</b></div>
+      <div class="rail"><i id="fill"></i></div>
+      <ol class="list" id="list"></ol>
+      <div class="route-foot">Нажмите точку — откроется кадр.<br>Счётчик складывает уже просмотренное время.</div>
+    </aside>
+
+    <section class="frame">
+      <div class="pano" id="pano">
+        <div class="pano-label" id="plabel"></div>
+        <div class="pano-id" id="pid"></div>
+      </div>
+      <div class="body">
+        <h2 id="ftitle"></h2>
+        <div class="lead" id="flead"></div>
+        <div class="text" id="ftext"></div>
+        <div class="meta">
+          <div><b>Приём</b><p id="mtech"></p></div>
+          <div><b>До / после</b><p id="mbefore"></p></div>
+          <div><b>Хронометраж</b><p id="mtime"></p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>Фрагмент: кадры 1 и 4 из восьми. Полный сценарий — маршрут, раскадровка, речь ведущего, карта критериев.</footer>
+</div>
+
+<script>
+const P = [
+  {t:"Точка обзора", s:"1:40", v:"Панорама со второго этажа; в углу фото 2019 года с того же ракурса.",
+   p:"Панорама стоит, зритель поворачивает сам. Хотспот ведёт на площадку.",
+   d:"Фото держится весь кадр.", hs:[[26,42],[62,58]],
+   x:"«Мы стоим там, откуда четыре года назад начался этот разговор. Слева площадка, где до 2022-го не было ничего, кроме плитки и лужи после дождя. В 2019-м мы записали главное: двор — не украшение, а первое место, где ребёнок учится договариваться, а не отвоёвывать. Поэтому первое решение было не про покрытие. Мы отказались от разового благоустройства и разбили работу на четыре года: сначала зоны, потом правила пользования, потом ответственных из классов. Каждый год сдавали по одному шагу — и каждый год слышали, что не так. Сегодня здесь пять сценариев, от тихих игр до сборки конструктора, и ни один не написан взрослым в одиночку.»"},
+  {t:"Входная группа", s:"1:30", v:"Панорама входа, хотспот на пандус и на дверной доводчик.",
+   p:"Движение от края к двери.", d:"Фото 2019: ступени без пандуса.", hs:[[38,55],[72,48]],
+   x:"Доступность мы начинали не с пандуса, а с вопроса: кто из детей перестал ходить на второй этаж? Оказалось — трое. Пандус был следствием, а не началом."},
+  {t:"Класс", s:"1:50", v:"Панорама класса, хотспот на мобильные парты.",
+   p:"Медленный поворот от доски к окнам.", d:"Фото 2019: ряды парт лицом к доске.", hs:[[44,60],[68,40]],
+   x:"Класс перестал быть помещением для слушания. Парты на колёсах, потому что за сорок минут урок меняет три формата. Это решение стоило нам двух лет споров на педсовете."},
+  {t:"STEM-мастерская", s:"1:50", v:"Панорама мастерской, хотспот на верстак и шкаф расходников.",
+   p:"Вход из коридора, слышно инструмент.", d:"Фото 2020: подсобка с коробками.", hs:[[30,60],[58,44],[78,62]],
+   x:"Мастерская появилась не потому, что нашлись деньги. Деньги нашлись потому, что мы доказали: половина выпускников не держала инструмента. <mark>Сейчас 6 из 10 девятиклассников проходят здесь минимум один модуль</mark>, и это не кружок, а часть расписания."},
+  {t:"Библиотека", s:"1:30", v:"Панорама, хотспот на выдачу и на тихие места.",
+   p:"Без движения, только подписи.", d:"Фото 2019: столы в читальном зале.", hs:[[34,50],[70,56]],
+   x:"Библиотека стала местом выбора: взять, спросить, остаться одному. Норму «тихо всегда» мы отменили — она мешала половине сценариев."},
+  {t:"Столовая", s:"1:20", v:"Панорама линии раздачи и зала.",
+   p:"Один поворот, без остановок.", d:"Фото 2019: очередь в одну линию.", hs:[[40,58],[66,46]],
+   x:"Здесь меняли не интерьер, а процесс: две линии раздачи вместо одной срезали очередь на восемь минут. Дети перестали приходить на второй перемене."},
+  {t:"Спортзал", s:"1:30", v:"Панорама зала, хотспот на сменную разметку.",
+   p:"Неподвижно, звук зала.", d:"Фото 2019: разметка под один вид.", hs:[[28,64],[54,50],[76,58]],
+   x:"Разметку сделали сменной, потому что зал простаивал три дня в неделю. Загрузка выросла с 40 до 78 процентов — это не про ремонт, это про расписание."},
+  {t:"Возврат к обзору", s:"1:40", v:"Та же панорама, что в первом кадре, но с новой точки.",
+   p:"Возврат и замедление.", d:"Фото 2026 рядом с 2019.", hs:[[30,40],[64,54]],
+   x:"Мы вернулись туда, откуда начали, и видим: следующий шаг — не объект. Следующий шаг — расписание, в котором все эти пространства работают на урок, а не на отчёт."}
+];
+
+const list = document.getElementById("list");
+const pano = document.getElementById("pano");
+const fill = document.getElementById("fill");
+const totalEl = document.getElementById("total");
+const seen = new Set();
+
+const secs = s => { const [a, b] = s.split(":").map(Number); return a * 60 + b; };
+const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+
+P.forEach((f, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="num">${i + 1}</span><span class="tag"><b>${f.t}</b><small>${f.s}</small></span>`;
+  li.addEventListener("click", () => open(i));
+  list.appendChild(li);
+});
+
+function drawHotspots(f) {
+  pano.querySelectorAll(".hs").forEach(n => n.remove());
+  f.hs.forEach(([x, y]) => {
+    const d = document.createElement("i");
+    d.className = "hs";
+    d.style.left = x + "%";
+    d.style.top = y + "%";
+    pano.appendChild(d);
+  });
+}
+
+function open(i) {
+  const f = P[i];
+  [...list.children].forEach((c, j) => {
+    c.classList.toggle("on", j === i);
+    c.classList.toggle("done", seen.has(j) && j !== i);
+  });
+  seen.add(i);
+  drawHotspots(f);
+  document.getElementById("plabel").textContent = "панорама · " + f.t.toLowerCase();
+  document.getElementById("pid").textContent = "кадр " + String(i + 1).padStart(2, "0");
+  document.getElementById("ftitle").textContent = f.t;
+  document.getElementById("flead").textContent = f.v;
+  document.getElementById("ftext").innerHTML = f.x;
+  document.getElementById("mtech").textContent = f.p;
+  document.getElementById("mbefore").textContent = f.d;
+  const words = f.x.replace(/<[^>]+>/g, "").split(/\s+/).length;
+  document.getElementById("mtime").textContent = `${f.s} · ${words} слов`;
+
+  const done = [...seen].reduce((a, j) => a + secs(P[j].s), 0);
+  fill.style.width = Math.min(100, done / 900 * 100) + "%";
+  totalEl.textContent = fmt(done) + " / 15:00";
+}
+
+open(0);
+</script>
+</body>
+</html>
