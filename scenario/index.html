@@ -1,137 +1,229 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сценарий панорамной экскурсии — фрагмент</title>
-<style>
+<title>Панорамная экскурсия по школе: фрагмент сценария</title>
+<meta name="description" content="Восемь кадров маршрута, живые фото, хотспоты, речь ведущего и счётчик хронометража. Фрагмент сценария для конкурса «Школа года».">
+<style>/* Hallmark · theme: Тёплый кейс · hero: кадр · nav: галерея · footer: подпись · posture: warm · surface: absolute · contrast: pass */
 :root{
-  --ink:#1c1c1c; --navy:#16233b; --gold:#b8964f; --paper:#f4f1ec;
-  --line:#dcd5c7; --muted:#6b6459; --card:#fffdf9;
+  --bg:#f8f3ec;--surface:#fffdf9;--ink:#241c1a;--muted:#7c716a;--line:#e7dcd0;
+  --accent:#a8323c;--accent-soft:#a8323c18;--gold:#b08d55;--shadow:#241c1a14;
+  --face:Georgia,"Times New Roman",serif;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+  --r:12px;--r-lg:18px;--scrim:#241c1acc;--mark:#e8d7b4;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font:16px/1.65 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1140px;margin:0 auto;padding:34px 22px 70px}
-.kicker{font:10px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:34px;line-height:1.15;margin:10px 0 14px;font-weight:400;letter-spacing:-.01em}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.chips span{font:11px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff}
-.chips span b{color:var(--navy);font-weight:700}
-.grid{display:grid;grid-template-columns:290px 1fr;gap:32px;align-items:start}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--ui)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input{font:inherit}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-.route{position:sticky;top:18px}
-.route-head{display:flex;justify-content:space-between;align-items:baseline;
-  font:10px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.route-head b{font:13px/1 Arial,sans-serif;letter-spacing:0;color:var(--navy)}
-.rail{height:3px;background:#e3dccd;border-radius:2px;overflow:hidden;margin-bottom:14px}
-.rail i{display:block;height:100%;width:0;background:var(--navy);transition:width .35s ease}
-ol.list{list-style:none;margin:0;padding:0}
-ol.list li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e7e0d3;cursor:pointer}
-ol.list li:last-child{border-bottom:0}
-.num{flex:none;width:24px;height:24px;border:1px solid #c9c1b1;border-radius:50%;
-  font:11px/23px Arial,sans-serif;text-align:center;color:var(--muted);background:#fff}
-ol.list li.on .num{background:var(--navy);border-color:var(--navy);color:#fff}
-ol.list li.done:not(.on) .num{background:#eae3d4;border-color:#d6cdb9;color:var(--navy)}
-.tag{flex:1;min-width:0}
-.tag b{display:block;font:13px/1.35 Arial,sans-serif;color:var(--ink);font-weight:600}
-.tag small{font:11px/1.4 Arial,sans-serif;color:var(--muted)}
-.route-foot{margin-top:14px;font:11px/1.6 Arial,sans-serif;color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s3) var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:var(--s2);font:13px/1 var(--ui);font-weight:600}
+.brand .mark{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  background:var(--ink);color:var(--surface);font:12px/1 var(--face)}
+.topbar nav{display:flex;gap:var(--s5);margin-left:auto;flex-wrap:wrap}
+.topbar nav a{font:13px/1 var(--ui);color:var(--muted)}
+.topbar nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:var(--s2);background:var(--accent);color:var(--surface);
+  border-radius:var(--s2);padding:var(--s2) var(--s4);font:13px/1 var(--ui);font-weight:600}
+.cta:hover{opacity:.9}
 
-.frame{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.plate{position:relative;overflow:hidden;background:#e6ddc9}
-.shot{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e6ddc9 center/cover no-repeat}
-.hs-layer{position:absolute;inset:0;pointer-events:none;z-index:4}
-.hs{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px}
-.hs i{width:11px;height:11px;border-radius:50%;background:rgba(255,240,205,.35);
-  border:1px solid #f2dca8;box-shadow:0 0 0 5px rgba(242,220,168,.18);flex:none;
-  animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(242,220,168,.18)}50%{box-shadow:0 0 0 10px rgba(242,220,168,.06)}}
-.hs b{font:10px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;
-  color:#222b3d;background:rgba(255,252,244,.95);border:1px solid #e0d3b4;border-radius:2px;padding:3px 6px;white-space:nowrap}
-.plate-tag{position:absolute;left:14px;top:12px;z-index:5;font:10px/1 Arial,sans-serif;
-  letter-spacing:.16em;text-transform:uppercase;color:#222b3d;background:rgba(255,252,244,.94);
-  border:1px solid #e0d3b4;border-radius:2px;padding:5px 8px}
-.plate-id{position:absolute;right:14px;top:12px;z-index:5;font:11px/1 Arial,sans-serif;
-  letter-spacing:.16em;color:#fff;opacity:.75;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.plate-wm{position:absolute;right:14px;bottom:10px;z-index:5;font:10px/1 Arial,sans-serif;
-  letter-spacing:.12em;color:#fff;opacity:.7;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.plate-dur{position:absolute;left:14px;bottom:10px;z-index:5;font:10px/1 Arial,sans-serif;
-  letter-spacing:.14em;color:#fff;opacity:.8;background:rgba(22,35,59,.55);
-  border-radius:2px;padding:4px 7px;text-transform:uppercase}
-.body{padding:24px 30px 28px}
-h2{font-size:22px;font-weight:400;margin:0 0 4px}
-.lead{font:11px/1.5 Arial,sans-serif;color:var(--muted);letter-spacing:.04em;margin-bottom:16px}
-.text{font-size:17px;line-height:1.78}
-.text mark{background:#f3e9d6;padding:0 2px}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-  border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:22px}
-.meta div{background:#fff;padding:12px 14px}
-.meta b{display:block;font:9px/1.4 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:5px}
-.meta p{margin:0;font:12px/1.55 Arial,sans-serif;color:#3a352c}
-footer{margin-top:24px;font:11px/1.7 Arial,sans-serif;color:var(--muted);
-  border-top:1px solid var(--line);padding-top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s6)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s10);align-items:center;
+  padding:var(--s12) 0 var(--s10)}
+.kicker{display:inline-flex;align-items:center;gap:var(--s2);font:12px/1 var(--ui);color:var(--muted)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font:400 clamp(34px,4.6vw,58px)/1.06 var(--face);margin:var(--s5) 0 var(--s4);max-width:19ch;letter-spacing:-.02em;text-wrap:balance}
+.lede{font:17px/1.6 var(--ui);color:var(--muted);max-width:48ch;margin:0 0 var(--s6)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s6)}
+.chip{font:12px/1 var(--ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--s2);padding:var(--s2) var(--s3)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--s2);
+  padding:var(--s3) var(--s5);font:13px/1 var(--ui);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.link{font:13px/1 var(--ui);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 
-@media(max-width:880px){
-  .grid{grid-template-columns:1fr;gap:18px}
-  .route{position:static}
-  ol.list{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  ol.list li{border:0;padding:0;flex-direction:column;align-items:center;gap:4px}
-  .tag{text-align:center}
-  .tag b{font-size:10px;line-height:1.25}
-  .tag small{display:none}
-  .body{padding:18px}
-  h1{font-size:26px}
-  .text{font-size:16px}
-  .meta{grid-template-columns:1fr}
-  .hs b{display:none}
+.hero-card{background:var(--surface);border-radius:var(--r-lg);
+  padding:var(--s4);box-shadow:0 18px 50px var(--shadow)}
+.hero-shot{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--line)}
+.hero-shot img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:var(--s3);left:var(--s3);font:11px/1 var(--ui);color:var(--surface);
+  background:var(--scrim);border-radius:var(--s2);padding:var(--s2) var(--s3)}
+.badge.right{left:auto;right:var(--s3)}
+.card-cap{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s3) var(--s2) 0;
+  font:12px/1.4 var(--ui);color:var(--muted)}
+.card-cap b{color:var(--ink);font-weight:600}
+
+.section{padding:var(--s10) 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--s6);margin-bottom:var(--s6);flex-wrap:wrap}
+.section-head h2{font:400 clamp(26px,3.2vw,38px)/1.12 var(--face);margin:var(--s2) 0 0;letter-spacing:-.01em;text-wrap:balance}
+.section-head p{margin:0;color:var(--muted);max-width:52ch;font:14px/1.6 var(--ui)}
+.tabs{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s5)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-bottom:var(--s8)}
+.frame-card{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:var(--s3);
+  text-align:left;cursor:pointer;color:var(--ink)}
+.frame-card:hover{border-color:var(--ink)}
+.frame-card.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.frame-card .thumb{position:relative;aspect-ratio:16/10;border-radius:var(--s2);overflow:hidden;background:var(--line)}
+.frame-card .thumb img{width:100%;height:100%;object-fit:cover}
+.frame-card .no{position:absolute;left:var(--s2);top:var(--s2);font:11px/1 var(--ui);color:var(--surface);
+  background:var(--scrim);border-radius:var(--s2);padding:var(--s1) var(--s2)}
+.frame-card .seen{position:absolute;right:var(--s2);top:var(--s2);font:11px/1 var(--ui);color:var(--surface);
+  background:var(--accent);border-radius:var(--s2);padding:var(--s1) var(--s2)}
+.frame-card span.t{display:block;font:14px/1.3 var(--ui);font-weight:600;margin:var(--s2) var(--s1) var(--s1)}
+.frame-card span.d{display:block;font:12px/1.4 var(--ui);color:var(--muted);margin:0 var(--s1) var(--s1)}
+.frame-card.hide{display:none}
+
+.viewer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s6);align-items:start}
+.plate-box{background:var(--surface);border-radius:var(--r-lg);padding:var(--s4);
+  box-shadow:0 12px 36px var(--shadow)}
+.plate{position:relative;background:var(--line);aspect-ratio:16/10;overflow:clip;border-radius:var(--r)}
+.shot{width:100%;height:100%;object-fit:cover;display:block}
+.hs-layer{position:absolute;inset:0}
+.hs{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:var(--s2)}
+.hs i{width:9px;height:9px;border:1px solid var(--surface);border-radius:50%;background:var(--accent)}
+.hs b{font:11px/1 var(--ui);font-weight:400;color:var(--surface);background:var(--scrim);padding:var(--s1) var(--s2);white-space:nowrap}
+.plate-tag,.plate-id,.plate-dur{position:absolute;font:11px/1 var(--ui);color:var(--surface);background:var(--scrim);
+  border-radius:var(--s2);padding:var(--s2) var(--s3)}
+.plate-tag{left:var(--s3);top:var(--s3);max-width:64%}
+.plate-id{right:var(--s3);top:var(--s3)}
+.plate-dur{right:var(--s3);bottom:var(--s3)}
+.plate-wm{position:absolute;left:var(--s3);bottom:var(--s3);font:10px/1 var(--ui);color:var(--surface);opacity:.8}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s6)}
+.side .count{font:12px/1 var(--ui);color:var(--accent)}
+.side h3{font:400 26px/1.15 var(--face);margin:var(--s3) 0 var(--s2)}
+.lead{color:var(--ink);margin:0 0 var(--s3);font:15px/1.55 var(--ui)}
+.text{margin:0 0 var(--s5);font:15px/1.7 var(--face)}
+.text mark{background:var(--mark);color:inherit;padding:0 var(--s1)}
+.meta{display:grid;gap:var(--s3);border-top:1px solid var(--line);padding-top:var(--s4)}
+.meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:var(--s3)}
+.meta b{font:11px/1.4 var(--ui);color:var(--muted);font-weight:400}
+.meta p{margin:0;font:13px/1.5 var(--ui)}
+.side .btn{margin-top:var(--s5);width:100%}
+
+.rail{height:6px;border-radius:var(--s2);background:var(--line);overflow:hidden;margin-bottom:var(--s5)}
+.rail i{display:block;height:100%;width:0;background:var(--accent);border-radius:var(--s2)}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.route li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);cursor:pointer}
+.route li:hover{border-color:var(--ink)}
+.route li.on{border-color:var(--accent);background:var(--accent-soft)}
+.route .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:var(--ink);color:var(--surface);font:11px/1 var(--ui);margin-bottom:var(--s3)}
+.route li.done .n{background:var(--accent)}
+.route b{display:block;font:14px/1.3 var(--ui);font-weight:600;margin-bottom:var(--s1)}
+.route small{font:11px/1 var(--ui);color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
+.card .ico{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;
+  color:var(--accent);font:14px/1 var(--face);margin-bottom:var(--s4)}
+.card h3{font:400 18px/1.3 var(--face);margin:0 0 var(--s2)}
+.card p{margin:0;color:var(--muted);font:14px/1.55 var(--ui)}
+.note{margin-top:var(--s6);font:13px/1.6 var(--ui);color:var(--muted);max-width:74ch}
+
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s10);display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:var(--s4);font:12px/1.6 var(--ui);color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--s8);padding:var(--s8) 0}
+  .viewer{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="kicker">Испытание «От стратегического видения к системной трансформации»</div>
-  <h1>Панорамная экскурсия «Школа года»</h1>
-  <div class="chips">
-    <span><b>8</b> точек маршрута</span>
-    <span><b>12–15</b> минут</span>
-    <span>360° или видео</span>
-    <span>ведущий — учитель или ученик</span>
-  </div>
+@media(max-width:560px){
+  .wrap{padding:0 var(--s4)}
+  .topbar{padding:var(--s3) var(--s4)}
+  .topbar nav{display:none}
+  .cta{margin-left:auto}
+  h1{font-size:34px}
+  .gallery,.route,.cards{grid-template-columns:minmax(0,1fr)}
+  .plate-box,.side{padding:var(--s4)}
+  .meta div{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+  .hs b{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
 
-  <div class="grid">
-    <aside class="route">
-      <div class="route-head"><span>Маршрут</span><b id="total">0:00 / 15:00</b></div>
-      <div class="rail"><i id="fill"></i></div>
-      <ol class="list" id="list"></ol>
-      <div class="route-foot">Нажмите точку — откроется кадр.<br>Счётчик складывает уже просмотренное время.</div>
-    </aside>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">Ш</span><span>Школа года · эскиз</span></a>
+  <nav><a href="#kadry">Кадры</a><a href="#marshrut">Маршрут</a><a href="#sdam">Что сдам</a></nav>
+  <a class="cta" href="https://www.fl.ru/projects/5530975/napisat-stsenariy-panoramnoy-ekskursii-dlya-konkursa-shkola-goda.html" rel="noopener noreferrer">Задание на FL.ru</a>
+</header>
 
-    <section class="frame">
-      <div class="plate" id="plate">
-        <img class="shot" id="shot" alt="" decoding="async">
-        <div class="hs-layer" id="hs"></div>
-        <div class="plate-tag" id="ptag"></div>
-        <div class="plate-id" id="pid"></div>
-        <div class="plate-dur" id="pdur"></div>
-        <div class="plate-wm">эскиз · Вячеслав Дерябин</div>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Конкурс «Школа года» · испытание «От стратегического видения к системной трансформации»</span>
+      <h1>Экскурсия, которую можно пройти</h1>
+      <p class="lede">Не описание сценария, а живой фрагмент: реальные кадры, точки внимания, речь ведущего и счётчик, который показывает, укладывается ли маршрут в регламент от 12 до 15 минут.</p>
+      <div class="chips"><span class="chip">8 точек</span><span class="chip">от 12 до 15 минут</span><span class="chip">360° или видео</span><span class="chip">ведущий: учитель или ученик</span></div>
+      <div class="actions"><a class="btn primary" href="#kadry">Пройти маршрут</a><a class="link" href="https://www.fl.ru/projects/5530975/napisat-stsenariy-panoramnoy-ekskursii-dlya-konkursa-shkola-goda.html" rel="noopener noreferrer">Задать вопрос</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-shot"><img src="img/01-obzor-poster.jpg" alt="Первый кадр экскурсии: вид на школьный двор">
+        <span class="badge">кадр 01 · точка обзора</span><span class="badge right">1:40</span></div>
+      <div class="card-cap"><b>Кадр со второго этажа</b><span>фото 2019 года в углу кадра</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="kadry">
+    <div class="section-head"><div><h2>Восемь кадров маршрута</h2></div>
+      <p>Откройте кадр: фото, точки внимания, текст ведущего и хронометраж. Отмеченные кадры остаются в счётчике.</p></div>
+    <div class="tabs"><button type="button" class="btn on" id="all">Все кадры</button><button type="button" class="btn" id="onlyseen">Просмотренные</button></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="viewer" id="viewer">
+      <div class="plate-box">
+        <div class="plate" id="plate">
+          <img class="shot" id="shot" src="img/01-obzor-poster.jpg" alt="Кадр панорамы" decoding="async">
+          <div class="hs-layer" id="hs"></div>
+          <div class="plate-tag" id="ptag"></div><div class="plate-id" id="pid"></div>
+          <div class="plate-dur" id="pdur"></div><div class="plate-wm">эскиз · Дерябин</div>
+        </div>
       </div>
-      <div class="body">
-        <h2 id="ftitle"></h2>
-        <div class="lead" id="flead"></div>
-        <div class="text" id="ftext"></div>
+      <div class="side">
+        <span class="count" id="count">кадр 01 / 08</span>
+        <h3 id="ftitle"></h3>
+        <p class="lead" id="flead"></p>
+        <p class="text" id="ftext"></p>
         <div class="meta">
           <div><b>Приём</b><p id="mtech"></p></div>
           <div><b>До / после</b><p id="mbefore"></p></div>
           <div><b>Хронометраж</b><p id="mtime"></p></div>
         </div>
+        <button type="button" class="btn primary" id="next">Следующий кадр</button>
       </div>
-    </section>
-  </div>
-  <footer>Фрагмент: кадры 1 и 4 из восьми. Полный сценарий — маршрут, раскадровка, речь ведущего, карта критериев. Эскиз для согласования; сдача через FL.ru.</footer>
-</div>
+    </div>
+    <p class="note">Показаны кадры 1 и 4 из восьми как фрагмент. В полном сценарии есть маршрут, раскадровка, речь ведущего и карта критериев конкурса.</p>
+  </section>
+
+  <section class="section" id="marshrut">
+    <div class="section-head"><div><h2>Маршрут считается сам</h2></div>
+      <p><b id="total">0:00 / 15:00</b>, сумма времени открытых кадров. Так сразу видно, где сценарий уходит за регламент.</p></div>
+    <div class="rail"><i id="fill"></i></div>
+    <div class="route" id="route"></div>
+  </section>
+
+  <section class="section" id="sdam">
+    <div class="section-head"><div><h2>Готовый материал, не идея</h2></div></div>
+    <div class="cards">
+      <div class="card"><div class="ico">8</div><h3>Восемь кадров</h3><p>Точки маршрута с таймингами и привязкой к реальным фото школы.</p></div>
+      <div class="card"><div class="ico">Т</div><h3>Речь ведущего</h3><p>Текст от 130 до 160 слов на полторы минуты, со счётчиком под каждым кадром.</p></div>
+      <div class="card"><div class="ico">↺</div><h3>До и после</h3><p>Каждый кадр показывает изменение и приём, которым оно достигнуто.</p></div>
+      <div class="card"><div class="ico">+</div><h3>Карта маршрута</h3><p>Схема прохода, тайминги и технические заметки по съёмке 360° или видео.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>Эскиз для согласования · Вячеслав Дерябин</span>
+  <a href="https://www.fl.ru/projects/5530975/napisat-stsenariy-panoramnoy-ekskursii-dlya-konkursa-shkola-goda.html" rel="noopener noreferrer">Задание на FL.ru</a></footer>
 
 <script>
 const P = [
@@ -139,12 +231,12 @@ const P = [
    v:"Панорама со второго этажа; фото 2019 года висит в углу кадра.",
    p:"Панорама стоит, зритель поворачивает сам. Хотспот ведёт на площадку.",
    d:"Фото держится весь кадр.", hs:[[44,74,"двор"],[52,40,"площадка"],[73,60,"скамейки"]],
-   x:"«Мы стоим там, откуда четыре года назад начался этот разговор. Слева площадка, где до 2022-го не было ничего, кроме плитки и лужи после дождя. В 2019-м мы записали главное: двор — не украшение, а первое место, где ребёнок учится договариваться, а не отвоёвывать. Поэтому первое решение было не про покрытие. Мы отказались от разового благоустройства и разбили работу на четыре года: сначала зоны, потом правила пользования, потом ответственных из классов. Каждый год сдавали по одному шагу — и каждый год слышали, что не так. Сегодня здесь пять сценариев, от тихих игр до сборки конструктора, и ни один не написан взрослым в одиночку.»"},
+   x:"«Мы стоим там, откуда четыре года назад начался этот разговор. Слева площадка, где до 2022-го не было ничего, кроме плитки и лужи после дождя. В 2019-м мы записали главное: двор не украшение, а первое место, где ребёнок учится договариваться, а не отвоёвывать. Поэтому первое решение было не про покрытие. Мы отказались от разового благоустройства и разбили работу на четыре года: сначала зоны, потом правила пользования, потом ответственных из классов. Каждый год сдавали по одному шагу и каждый год слышали, что не так. Сегодня здесь пять сценариев, от тихих игр до сборки конструктора, и ни один не написан взрослым в одиночку.»"},
   {t:"Входная группа", s:"1:30", img:"02-vhod",
    v:"Панорама входа, хотспот на пандус и на дверной доводчик.",
    p:"Движение от края к двери.", d:"Фото 2019: ступени без пандуса.",
    hs:[[26,58,"пандус"],[61,44,"доводчик"]],
-   x:"Доступность мы начинали не с пандуса, а с вопроса: кто из детей перестал ходить на второй этаж? Оказалось — трое. Пандус был следствием, а не началом."},
+   x:"Доступность мы начинали не с пандуса, а с вопроса: кто из детей перестал ходить на второй этаж? Оказалось, трое. Пандус был следствием, а не началом."},
   {t:"Класс", s:"1:50", img:"03-klass",
    v:"Панорама класса, хотспот на мобильные парты.",
    p:"Медленный поворот от доски к окнам.", d:"Фото 2019: ряды парт лицом к доске.",
@@ -154,12 +246,12 @@ const P = [
    v:"Панорама мастерской, хотспот на верстак и шкаф расходников.",
    p:"Вход из коридора, слышно инструмент.", d:"Фото 2020: подсобка с коробками.",
    hs:[[61,72,"верстак"],[76,45,"инструменты"],[90,58,"шкаф"]],
-   x:"Мастерская появилась не потому, что нашлись деньги. Деньги нашлись потому, что мы доказали: половина выпускников не держала инструмента. <mark>Сейчас 6 из 10 девятиклассников проходят здесь минимум один модуль</mark>, и это не кружок, а часть расписания."},
+   x:"Мастерская появилась не потому, что нашлись деньги. Деньги нашлись потому, что мы доказали: половина выпускников не держала инструмент. <mark>Сейчас 6 из 10 девятиклассников проходят здесь минимум один модуль</mark>, и это не кружок, а часть расписания."},
   {t:"Библиотека", s:"1:30", img:"05-biblioteka",
    v:"Панорама, хотспот на выдачу и на тихие места.",
    p:"Без движения, только подписи.", d:"Фото 2019: столы в читальном зале.",
    hs:[[14,50,"стеллажи"],[36,62,"читальный стол"]],
-   x:"Библиотека стала местом выбора: взять, спросить, остаться одному. Норму «тихо всегда» мы отменили — она мешала половине сценариев."},
+   x:"Библиотека стала местом выбора: взять, спросить, остаться одному. Норму «тихо всегда» мы отменили, она мешала половине сценариев."},
   {t:"Столовая", s:"1:20", img:"06-stolovaya",
    v:"Панорама линии раздачи и зала.",
    p:"Один поворот, без остановок.", d:"Фото 2019: очередь в одну линию.",
@@ -169,16 +261,17 @@ const P = [
    v:"Панорама зала, хотспот на сменную разметку.",
    p:"Неподвижно, звук зала.", d:"Фото 2019: разметка под один вид.",
    hs:[[40,82,"сменная разметка"],[13,55,"шведская стенка"],[62,34,"кольцо"]],
-   x:"Разметку сделали сменной, потому что зал простаивал три дня в неделю. Загрузка выросла с 40 до 78 процентов — это не про ремонт, это про расписание."},
+   x:"Разметку сделали сменной, потому что зал простаивал три дня в неделю. Загрузка выросла с 40 до 78 процентов, это не про ремонт, это про расписание."},
   {t:"Возврат к обзору", s:"1:40", img:"08-vozvrat",
    v:"Та же панорама, что в первом кадре, но с новой точки и в другом свете.",
    p:"Возврат и замедление.", d:"Фото 2026 рядом с 2019.",
    hs:[[44,72,"двор"],[64,60,"скамейки"]],
-   x:"Мы вернулись туда, откуда начали, и видим: следующий шаг — не объект. Следующий шаг — расписание, в котором все эти пространства работают на урок, а не на отчёт."}
+   x:"Мы вернулись туда, откуда начали, и видим: следующий шаг не объект. Следующий шаг расписание, в котором все эти пространства работают на урок, а не на отчёт."}
 ];
 
 const BASE = "img/";
-const list = document.getElementById("list");
+const gallery = document.getElementById("gallery");
+const routeEl = document.getElementById("route");
 const shot = document.getElementById("shot");
 const plate = document.getElementById("plate");
 const hsLayer = document.getElementById("hs");
@@ -186,70 +279,108 @@ const fill = document.getElementById("fill");
 const totalEl = document.getElementById("total");
 const seen = new Set();
 const warmed = new Set();
+let current = 0;
+let onlySeen = false;
 
 const secs = s => { const [a, b] = s.split(":").map(Number); return a * 60 + b; };
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const pad = i => String(i + 1).padStart(2, "0");
 
 P.forEach((f, i) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "frame-card";
+  card.dataset.i = i;
+  card.innerHTML = '<div class="thumb"><img src="' + BASE + f.img + '-poster.jpg" alt="' + f.t + '"><span class="no">' + pad(i) + '</span><span class="seen" hidden>✓</span></div>' +
+                   '<span class="t">' + f.t + '</span><span class="d">' + f.s + ' · открыть кадр</span>';
+  card.addEventListener("click", () => open(i, true));
+  gallery.appendChild(card);
+
   const li = document.createElement("li");
-  li.innerHTML = `<span class="num">${i + 1}</span><span class="tag"><b>${f.t}</b><small>${f.s}</small></span>`;
-  li.addEventListener("click", () => open(i));
-  list.appendChild(li);
+  li.tabIndex = 0;
+  li.dataset.i = i;
+  li.innerHTML = '<span class="n">' + pad(i) + '</span><b>' + f.t + '</b><small>' + f.s + '</small>';
+  li.addEventListener("click", () => open(i, true));
+  li.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i, true); } });
+  routeEl.appendChild(li);
 });
 
-function drawHotspots(f) {
+function drawHotspots(f){
   hsLayer.innerHTML = "";
   f.hs.forEach(([x, y, label]) => {
-    const d = document.createElement("div");
+    const d = document.createElement("span");
     d.className = "hs";
     d.style.left = x + "%";
     d.style.top = y + "%";
-    d.innerHTML = `<i></i><b>${label}</b>`;
+    d.innerHTML = "<i></i><b>" + label + "</b>";
     hsLayer.appendChild(d);
   });
 }
 
-function warm(i) {
+function warm(i){
   if (warmed.has(i)) return;
   warmed.add(i);
-  const img = new Image();
-  img.src = BASE + P[i].img + ".webp";
+  const image = new Image();
+  image.src = BASE + P[i].img + ".webp";
 }
 
-function open(i) {
+function open(i, scroll){
+  current = i;
   const f = P[i];
-  [...list.children].forEach((c, j) => {
+  seen.add(i);
+
+  [...gallery.children].forEach((c, j) => {
+    c.classList.toggle("on", j === i);
+    c.querySelector(".seen").hidden = !seen.has(j);
+    c.classList.toggle("hide", onlySeen && !seen.has(j));
+  });
+  [...routeEl.children].forEach((c, j) => {
     c.classList.toggle("on", j === i);
     c.classList.toggle("done", seen.has(j) && j !== i);
   });
-  seen.add(i);
 
-  plate.style.backgroundImage = `url("${BASE}${f.img}-poster.jpg")`;
+  plate.style.backgroundImage = 'url("' + BASE + f.img + '-poster.jpg")';
   shot.src = BASE + f.img + ".webp";
   shot.alt = f.t;
   drawHotspots(f);
 
-  document.getElementById("ptag").textContent = "кадр " + String(i + 1).padStart(2, "0") + " · " + f.t;
-  document.getElementById("pid").textContent = String(i + 1).padStart(2, "0") + " / 08";
+  document.getElementById("ptag").textContent = "кадр " + pad(i) + " · " + f.t;
+  document.getElementById("pid").textContent = pad(i) + " / 08";
   document.getElementById("pdur").textContent = f.s;
+  document.getElementById("count").textContent = "кадр " + pad(i) + " / 08";
   document.getElementById("ftitle").textContent = f.t;
   document.getElementById("flead").textContent = f.v;
   document.getElementById("ftext").innerHTML = f.x;
   document.getElementById("mtech").textContent = f.p;
   document.getElementById("mbefore").textContent = f.d;
+
   const words = f.x.replace(/<[^>]+>/g, "").split(/\s+/).length;
-  document.getElementById("mtime").textContent = `${f.s} · ${words} слов`;
+  document.getElementById("mtime").textContent = f.s + " · " + words + " слов";
 
   const done = [...seen].reduce((a, j) => a + secs(P[j].s), 0);
   fill.style.width = Math.min(100, done / 900 * 100) + "%";
   totalEl.textContent = fmt(done) + " / 15:00";
 
+  if (scroll) document.getElementById("viewer").scrollIntoView({ block: "center" });
   const next = (i + 1) % P.length;
   if ("requestIdleCallback" in window) requestIdleCallback(() => warm(next));
   else setTimeout(() => warm(next), 600);
 }
 
-open(0);
+document.getElementById("next").addEventListener("click", () => open((current + 1) % P.length, false));
+document.getElementById("all").addEventListener("click", e => {
+  onlySeen = false;
+  e.currentTarget.classList.add("on");
+  document.getElementById("onlyseen").classList.remove("on");
+  [...gallery.children].forEach(c => c.classList.remove("hide"));
+});
+document.getElementById("onlyseen").addEventListener("click", e => {
+  onlySeen = true;
+  e.currentTarget.classList.add("on");
+  document.getElementById("all").classList.remove("on");
+  [...gallery.children].forEach((c, j) => c.classList.toggle("hide", !seen.has(j)));
+});
+
+open(0, false);
 </script>
-</body>
-</html>
+</body></html>

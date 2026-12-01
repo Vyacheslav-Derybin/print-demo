@@ -1,0 +1,93 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Свод цен поставщиков: таблица за день</title>
+<meta name="description" content="Свод цен по поставщикам в Excel за день: лучшая цена по позиции, переплата, итог экономии, лист заказа. Русский.">
+<style>/* Hallmark · theme: Партитура · hero: заголовок · nav: чипы · footer: подпись · posture: restrained · surface: absolute · contrast: pass · v2.0.0 */
+:root{
+--ink:#15150f;--mid:#6d6a5f;--line:#cfcabc;--paper:#efede6;--sheet:#fbfaf6;
+--ok:#1f6b3a;--ok-bg:#e2efdf;--bad:#8c2f2f;--bad-bg:#f2e2df;--head:#e4e1d8;
+--face:Georgia,"Times New Roman",serif;--ui:Helvetica,Arial,sans-serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--ui)}
+.wrap{max-width:860px;margin:0 auto;padding:var(--s10) var(--s5) var(--s16)}
+.top{display:flex;justify-content:space-between;gap:var(--s4);font:11px/1.4 var(--ui);color:var(--mid);
+border-bottom:1px solid var(--ink);padding-bottom:var(--s3)}
+h1{font:400 clamp(28px,5vw,44px)/1.1 var(--face);margin:var(--s6) 0 var(--s3);text-wrap:balance;max-width:20ch}
+.lead{font-size:17px;color:var(--ink);margin:0 0 var(--s5);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin:0 0 var(--s6);font:12px/1.4 var(--ui);color:var(--mid)}
+.chips span{border-bottom:1px solid var(--line);padding-bottom:var(--s1)}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);
+border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:var(--s3) 0;margin:0 0 var(--s8)}
+.price b{display:block;font:400 26px/1 var(--face)}
+.price span{display:block;font:11px/1.5 var(--ui);color:var(--mid);margin-top:var(--s1)}
+h2{font:400 15px/1 var(--ui);color:var(--mid);margin:var(--s8) 0 var(--s2)}
+table{width:100%;border-collapse:collapse;font:13px/1.4 var(--ui);background:var(--sheet)}
+th,td{border-bottom:1px solid var(--line);padding:var(--s2) var(--s2);text-align:left;vertical-align:top}
+th{background:var(--head);font-weight:400;font-size:11px;color:var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.best td.min{background:var(--ok-bg);color:var(--ok);font-weight:700}
+tr.worst td.max{background:var(--bad-bg);color:var(--bad)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);
+border-bottom:2px solid var(--ink);padding:var(--s3) var(--s2);font:13px/1 var(--ui);color:var(--mid)}
+.total em{font:400 20px/1 var(--face);font-style:normal;color:var(--ok)}
+ol{padding-left:var(--s5);margin:0}
+li{margin-bottom:var(--s2)}
+.cta{display:inline-block;margin-top:var(--s6);background:var(--ink);color:var(--sheet);
+padding:var(--s3) var(--s5);font:13px/1 var(--ui)}
+.cta:hover{background:var(--bad)}
+.cta:active{transform:translateY(1px)}
+.cta:focus-visible{outline:2px solid var(--bad);outline-offset:3px}
+.note{margin-top:var(--s5);font:12px/1.6 var(--ui);color:var(--mid);max-width:60ch}
+footer{margin-top:var(--s10);border-top:1px solid var(--line);padding-top:var(--s3);font:11px/1.6 var(--ui);color:var(--mid)}
+@media(max-width:620px){
+.wrap{padding:var(--s6) var(--s4) var(--s10)}
+.price{grid-template-columns:1fr;gap:var(--s2)}
+table{font-size:12px}
+th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
+</style></head><body><div class="wrap">
+
+<div class="top"><span>Вячеслав Дерябин</span><span>услуга · 2026</span></div>
+
+<h1>Свод цен поставщиков за один день</h1>
+<p class="lead">Присылаете список позиций и прайсы поставщиков. Вечером получаете таблицу: где у кого дешевле,
+сколько переплачиваете, сколько снимается. Excel, открытые формулы, лист для заказа.</p>
+
+<div class="chips"><span>один день</span><span>Excel</span><span>открытые формулы</span><span>цена за объект</span></div>
+
+<div class="price">
+  <div><b>1 500 ₽</b><span>объект до 30 позиций</span></div>
+  <div><b>1 000 ₽</b><span>каждый следующий</span></div>
+  <div><b>0 ₽</b><span>если не понравится формат</span></div>
+</div>
+
+<h2>Так выглядит результат</h2>
+<table>
+<thead><tr><th>№</th><th>Позиция</th><th>Ед.</th><th>Кол-во</th><th>А</th><th>Б</th><th>В</th><th>Лучшая</th><th>Экономия</th></tr></thead>
+<tbody>
+<tr class="best"><td>1</td><td>Гипсокартон 12,5 мм</td><td>лист</td><td class="n">120</td><td class="n">612</td><td class="n min">598</td><td class="n max">640</td><td class="n">598</td><td class="n">617</td></tr>
+<tr class="worst"><td>2</td><td>Профиль ПН-50</td><td>шт</td><td class="n">90</td><td class="n max">289</td><td class="n">305</td><td class="n min">275</td><td class="n">275</td><td class="n">178</td></tr>
+<tr><td>3</td><td>Кабель ВВГнг 3×2,5</td><td>м</td><td class="n">300</td><td class="n">86</td><td class="n min">79</td><td class="n max">92</td><td class="n">79</td><td class="n">420</td></tr>
+<tr><td>4</td><td>Утеплитель 50 мм</td><td>упак</td><td class="n">24</td><td class="n">1180</td><td class="n max">1240</td><td class="n min">1130</td><td class="n">1130</td><td class="n">567</td></tr>
+<tr><td>5</td><td>Шпаклёвка финишная</td><td>мешок</td><td class="n">30</td><td class="n">612</td><td class="n min">598</td><td class="n max">655</td><td class="n">598</td><td class="n">365</td></tr>
+</tbody></table>
+<div class="total"><span>Экономия против средней цены, ₽</span><em>20 233 на демо-объёме</em></div>
+
+<h2>Как это работает</h2>
+<ol>
+  <li>Скидываете позиции с объёмами и прайсы поставщиков (фото, PDF, ссылки).</li>
+  <li>Ставлю цены в таблицу, свожу по каждой позиции, отмечаю лучшую.</li>
+  <li>Вечером отдаю файл: свод, экономия, лист заказа по выбранному поставщику.</li>
+  <li>Один круг правок в цене.</li>
+</ol>
+
+<a class="cta" href="https://t.me/Vyacheslav_Neuro">Написать в Telegram</a>
+
+<p class="note">Хотите проверить: пришлите 5 позиций и один прайс, покажу на них бесплатно. Дальше решаете.</p>
+
+<footer>Эскиз формата. Файл собирается под ваш список позиций.</footer>
+</div></body></html>

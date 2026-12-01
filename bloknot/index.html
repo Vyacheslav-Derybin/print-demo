@@ -1,117 +1,274 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Блокнот 2026 — макет</title>
-<style>
-:root{--mm:2px;--sp:5mm;--navy:#16233b;--gold:#b8964f;--paper:#fbf8f2}
-*{box-sizing:border-box}body{margin:0;font:13px/1.5 Arial,sans-serif;background:#e9e6e0;color:#1c1c1c}
-.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #ddd;padding:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-button{font:inherit;padding:6px 9px;border:1px solid #bbb;background:#fff;border-radius:4px;cursor:pointer}
-button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.wrap{padding:26px 18px 60px;overflow:hidden}
-.stage{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.2)}
-.cover{width:calc(var(--mm)*313);height:calc(var(--mm)*216)}
-.sheet{display:flex;height:100%}.p{background:var(--navy);position:relative}
-.back{width:calc(var(--mm)*154)}
-.spine{width:var(--sp);border-left:1px solid #2a3a57;border-right:1px solid #2a3a57;display:flex;align-items:center;justify-content:center}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--gold);font-size:calc(var(--mm)*2.6);letter-spacing:.18em;flex:none}
-.front{width:calc(var(--mm)*154);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.frame{position:absolute;inset:calc(var(--mm)*11);border:1px solid var(--gold)}
-.t1{color:var(--gold);font-family:Georgia,serif;font-size:calc(var(--mm)*11);letter-spacing:.24em;padding-left:.24em}
-.rule{width:calc(var(--mm)*26);height:1px;background:var(--gold);margin:calc(var(--mm)*5) 0}
-.t2{color:var(--gold);font-family:Georgia,serif;font-size:calc(var(--mm)*15);letter-spacing:.12em}
-.cap{color:#8f9bb0;font-size:calc(var(--mm)*3.4);letter-spacing:.28em;margin-top:calc(var(--mm)*7)}
-/* вариант 2 */
-.v2{background:#f7f4ed}.v2 .front{justify-content:flex-end;padding-bottom:calc(var(--mm)*14)}
-.v2 .num{font-family:Georgia,serif;font-size:calc(var(--mm)*42);color:var(--navy);line-height:1}
-.v2 .cap2{font-size:calc(var(--mm)*3.2);letter-spacing:.3em;color:var(--navy);margin-bottom:calc(var(--mm)*3)}
-.v2 .band{position:absolute;left:0;right:0;bottom:0;height:calc(var(--mm)*8);background:var(--navy)}
-.v2 .spine{background:#f7f4ed}.v2 .back{background:#f7f4ed}
-/* блок */
-.page{width:calc(var(--mm)*148);height:calc(var(--mm)*210);background:var(--paper);padding:calc(var(--mm)*17) calc(var(--mm)*15)}
-.pttl{font-family:Georgia,serif;font-size:calc(var(--mm)*6.5);color:var(--navy)}
-.phr{height:1px;background:var(--navy);margin:calc(var(--mm)*4) 0 calc(var(--mm)*8)}
-.cb{display:flex;align-items:center;gap:calc(var(--mm)*4);margin-bottom:calc(var(--mm)*4.7)}
-.cb i{width:calc(var(--mm)*3.5);height:calc(var(--mm)*3.5);border:1px solid #9aa3b2;flex:none}
-.cb u{flex:1;height:1px;background:#ded8ca}
-.ln{height:1px;background:#ded8ca;margin-bottom:calc(var(--mm)*4.8)}
-.bleed{position:absolute;inset:calc(var(--mm)*-3);border:1px dashed #c0392b;pointer-events:none}
-.mk{position:absolute;background:#c0392b;pointer-events:none}
-.wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.wm span{position:absolute;color:var(--gold);opacity:.1;white-space:nowrap;font-family:Arial,sans-serif;font-weight:700;transform:rotate(-18deg);letter-spacing:.3em}
-.wm-sign{position:absolute;right:calc(var(--mm)*6);bottom:calc(var(--mm)*5);font:calc(var(--mm)*2.4)/1 Arial,sans-serif;letter-spacing:.14em;color:#8f9bb0;z-index:5;pointer-events:none}
-.hint{max-width:640px;margin:14px auto 0;font-size:12px;color:#777}
-.spec{max-width:640px;margin:22px auto 0;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px 14px;font-size:12px}
-.spec b{display:inline-block;min-width:150px;color:#555}
-</style></head><body>
-<div class="bar">
-<button id="b1" class="on">Вариант 1</button><button id="b2">Вариант 2</button>
-<button id="mC" class="on">Обложка</button><button id="mT">Титул</button><button id="mS">Разворот</button>
-<label style="margin-left:auto">Страниц <input id="pg" type="number" value="96" min="32" max="320" step="8" style="width:64px"></label>
-<button id="bl">Показать вылеты 3 мм</button>
-</div>
-<div class="wrap"><div class="stage cover" id="stage"></div>
-<div class="hint">Корешок пересчитывается по числу страниц. Переключите вылеты — увидите метки реза и границу обреза. Это эскиз для согласования: финальные PDF передаю после аванса через FL.ru.</div>
-<div class="spec" id="spec"></div></div>
-<script>
-const st=document.getElementById('stage'),spec=document.getElementById('spec');
-let variant=1,mode='cover',bleed=false,pages=96;
-function mm(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mm'))}
-function render(){
- const sp=(Math.round(pages/2*0.1*2)/2);
- document.documentElement.style.setProperty('--sp',sp+'mm');
- const W=mode==='cover'?313:mode==='title'?148:297;
- const H=mode==='cover'?216:210;
- const fitW=(st.parentElement.clientWidth-8)/W;
- const fitH=Math.max(260,window.innerHeight-180)/H;
- document.documentElement.style.setProperty('--mm',Math.min(3.6,fitW,fitH)+'px');
- st.className='stage '+(mode==='cover'?'cover':mode==='title'?'':'spread');
- st.style.height='';
- st.innerHTML='';
- if(mode==='cover'){
-  st.innerHTML=`<div class="sheet ${variant===2?'v2':''}">
-   <div class="p back"></div>
-   <div class="p spine"><span>БЛОКНОТ 2026</span></div>
-   <div class="p front">${variant===1?'<div class="frame"></div><div class="t1">БЛОКНОТ</div><div class="rule"></div><div class="t2">2026</div><div class="cap">ПЛАНЫ · ЗАМЕТКИ · ИДЕИ</div>':'<div class="cap2">ЕЖЕДНЕВНИК</div><div class="num">2026</div><div class="band"></div>'}</div></div>`;
- }else if(mode==='title'){
-  st.innerHTML=`<div class="page" style="text-align:center;padding-top:calc(var(--mm)*38)">
-   <div style="width:calc(var(--mm)*18);height:1px;background:#16233b;margin:0 auto calc(var(--mm)*12)"></div>
-   <div class="pttl" style="letter-spacing:.2em">БЛОКНОТ</div>
-   <div style="font-family:Georgia,serif;font-size:calc(var(--mm)*12);color:#16233b;margin-top:calc(var(--mm)*2)">2026</div>
-   <div style="width:calc(var(--mm)*16);height:1px;background:#b8964f;margin:calc(var(--mm)*7) auto"></div>
-   <div style="font-size:calc(var(--mm)*3.2);letter-spacing:.28em;color:#7a8598">ПЛАНЫ · ЗАМЕТКИ · ИДЕИ</div></div>`;
- }else{
-  st.innerHTML=`<div class="sheet"><div class="page"><div class="pttl">Планы на день</div><div class="phr"></div>${'<div class="cb"><i></i><u></u></div>'.repeat(14)}</div>
-  <div class="page"><div class="pttl">Заметки</div><div class="phr"></div>${'<div class="ln"></div>'.repeat(17)}</div></div>`;
- }
- if(bleed){
-  const b=document.createElement('div');b.className='bleed';st.appendChild(b);
-  const w=st.offsetWidth,h=st.offsetHeight,l=6;
-  [[-l,-l,'h'],[w,-l,'h'],[-l,h,'h'],[w,h,'h'],[-l,-l,'v'],[-l,h,'v'],[w,-l,'v'],[w,h,'v']].forEach(([x,y,d])=>{
-   const m=document.createElement('div');m.className='mk';
-   if(d==='h'){m.style.cssText=`left:${x}px;top:${y}px;width:12px;height:1px`}
-   else{m.style.cssText=`left:${x}px;top:${y}px;width:1px;height:12px`}
-   st.appendChild(m)});
- }
- const wm=document.createElement('div');wm.className='wm';
- const rows=5,cols=3,wpx=st.offsetWidth,hpx=st.offsetHeight;
- const fs=Math.max(9,wpx*0.02);
- for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
-  const s=document.createElement('span');s.textContent='ЭСКИЗ · ДЕРЯБИН';
-  s.style.fontSize=fs+'px';
-  s.style.left=(j*(wpx/cols)+fs*0.8)+'px';s.style.top=(i*(hpx/rows)+fs*0.9)+'px';
-  wm.appendChild(s)}
- st.appendChild(wm);
- const sg=document.createElement('div');sg.className='wm-sign';sg.textContent='эскиз · Вячеслав Дерябин';
- st.appendChild(sg);
- spec.innerHTML=`<div><b>Формат с вылетами</b>${mode==='cover'?`${313+sp}×216 мм`:'154×216 мм'} · вылет 3 мм</div>
- <div><b>Корешок</b>${sp} мм при ${pages} стр., 80 г/м²</div>
- <div><b>Цвет</b>CMYK · текст K 100% · золото — плашка/фольга</div>
- <div><b>Шрифты</b>в кривых · метки реза снаружи поля</div>`;
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Блокнот 2026: макет «Партитура года»</title>
+<meta name="description" content="Живой макет блокнота: две обложки, корешок, титул, разворот и печатные файлы с вылетами и метками реза.">
+<style>/* Hallmark · theme: Тёплый кейс · hero: макет · nav: полоса · footer: подпись · posture: warm · surface: absolute · contrast: pass */
+:root{
+  --bg:#f8f3ec;--surface:#fffdf9;--ink:#241c1a;--muted:#7c716a;--line:#e7dcd0;
+  --accent:#a8323c;--accent-soft:#a8323c18;--gold:#b08d55;--shadow:#241c1a14;
+  --face:Georgia,"Times New Roman",serif;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+  --r:12px;--r-lg:18px;--mm:2px;
 }
-document.getElementById('b1').onclick=e=>{variant=1;e.target.classList.add('on');document.getElementById('b2').classList.remove('on');render()};
-document.getElementById('b2').onclick=e=>{variant=2;e.target.classList.add('on');document.getElementById('b1').classList.remove('on');render()};
-[['mC','cover'],['mT','title'],['mS','spread']].forEach(([id,m])=>document.getElementById(id).onclick=e=>{
- mode=m;['mC','mT','mS'].forEach(x=>document.getElementById(x).classList.remove('on'));e.target.classList.add('on');render()});
-document.getElementById('bl').onclick=e=>{bleed=!bleed;e.target.classList.toggle('on');render()};
-document.getElementById('pg').oninput=e=>{pages=+e.target.value||96;render()};
-addEventListener('resize',render);render();
-</script></body></html>
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--ui)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input{font:inherit}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s3) var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:var(--s2);font:13px/1 var(--ui);font-weight:600;letter-spacing:.01em}
+.brand .mark{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  background:var(--ink);color:var(--surface);font:12px/1 var(--face)}
+.topbar nav{display:flex;gap:var(--s5);margin-left:auto;flex-wrap:wrap}
+.topbar nav a{font:13px/1 var(--ui);color:var(--muted)}
+.topbar nav a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:var(--s2);background:var(--accent);color:var(--surface);
+  border-radius:999px;padding:var(--s2) var(--s4);font:13px/1 var(--ui);font-weight:600}
+.cta:hover{opacity:.9}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s6)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s10);align-items:center;
+  padding:var(--s12) 0 var(--s10)}
+.kicker{display:inline-flex;align-items:center;gap:var(--s2);font:12px/1 var(--ui);color:var(--muted)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent)}
+h1{font:400 clamp(34px,4.6vw,58px)/1.06 var(--face);margin:var(--s5) 0 var(--s4);max-width:18ch;letter-spacing:-.02em;text-wrap:balance}
+.lede{font:17px/1.6 var(--ui);color:var(--muted);max-width:46ch;margin:0 0 var(--s6)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s6)}
+.chip{font:12px/1 var(--ui);color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:var(--s2) var(--s3)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:var(--s3) var(--s5);font:13px/1 var(--ui);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.link{font:13px/1 var(--ui);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.hero-card{background:var(--surface);border-radius:var(--r-lg);
+  padding:var(--s6);box-shadow:0 18px 50px var(--shadow)}
+.paper{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--s4);aspect-ratio:313/216;display:grid;place-items:center;overflow:hidden}
+.paper img{width:100%;height:100%;object-fit:contain}
+.stamp{position:absolute;bottom:var(--s3);right:var(--s3);font:11px/1 var(--ui);color:var(--muted);opacity:.7}
+.card-cap{display:flex;justify-content:space-between;gap:var(--s4);padding-top:var(--s4);
+  font:12px/1.4 var(--ui);color:var(--muted)}
+.card-cap b{color:var(--ink);font-weight:600}
+
+.section{padding:var(--s10) 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--s6);margin-bottom:var(--s6);flex-wrap:wrap}
+.section-head h2{font:400 clamp(26px,3.2vw,38px)/1.12 var(--face);margin:var(--s2) 0 0;letter-spacing:-.01em;text-wrap:balance}
+.section-head p{margin:0;color:var(--muted);max-width:52ch;font:14px/1.6 var(--ui)}
+
+.tabs{display:flex;gap:var(--s2);overflow-x:auto;padding-bottom:var(--s2);margin-bottom:var(--s5);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:var(--s6);align-items:start}
+.sheet{background:var(--surface);border-radius:var(--r-lg);padding:var(--s6);
+  box-shadow:0 12px 36px var(--shadow);min-height:200px;display:grid;place-items:center}
+.stage{position:relative;line-height:0;background:var(--surface)}
+.stage img{display:block}
+.stage.show-bleed{padding:calc(var(--mm) * 3);border:1px dashed var(--accent)}
+.stage.show-bleed img{outline:1px solid var(--accent)}
+.mk{position:absolute;background:var(--accent);pointer-events:none}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s6)}
+.side h3{font:400 24px/1.2 var(--face);margin:0 0 var(--s2)}
+.side p{margin:0 0 var(--s5);color:var(--muted);font:14px/1.5 var(--ui)}
+.controls{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-bottom:var(--s5)}
+.controls label{display:flex;align-items:center;gap:var(--s2);font:12px/1 var(--ui);color:var(--muted)}
+.controls input{width:72px;padding:var(--s2);border:1px solid var(--line);border-radius:var(--s2);background:var(--bg);color:var(--ink)}
+.spec{border-top:1px solid var(--line)}
+.spec div{display:flex;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--line);font:12px/1.5 var(--ui)}
+.spec b{min-width:112px;font-weight:400;color:var(--muted)}
+.spec span{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s6)}
+.card .ico{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;
+  color:var(--accent);font:14px/1 var(--face);margin-bottom:var(--s4)}
+.card h3{font:400 19px/1.3 var(--face);margin:0 0 var(--s2)}
+.card p{margin:0;color:var(--muted);font:14px/1.55 var(--ui)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);position:relative}
+.steps .n{font:28px/1 var(--face);color:var(--gold);display:block;margin-bottom:var(--s3)}
+.steps b{display:block;font:14px/1.3 var(--ui);font-weight:600;margin-bottom:var(--s2)}
+.steps span{font:13px/1.5 var(--ui);color:var(--muted)}
+.note{margin-top:var(--s6);font:13px/1.6 var(--ui);color:var(--muted);max-width:70ch}
+
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s10);display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:var(--s4);font:12px/1.6 var(--ui);color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--s8);padding:var(--s8) 0}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .wrap{padding:0 var(--s4)}
+  .topbar{padding:var(--s3) var(--s4)}
+  .topbar nav{display:none}
+  .cta{margin-left:auto}
+  h1{font-size:34px}
+  .cards,.steps{grid-template-columns:minmax(0,1fr)}
+  .sheet,.side{padding:var(--s4)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="mark">K</span><span>Дерябин · печать</span></a>
+  <nav><a href="#makety">Макеты</a><a href="#pechat">Печать</a><a href="#sdam">Что сдам</a></nav>
+  <a class="cta" href="https://www.fl.ru/projects/5531047/razrabotat-stilnyiy-dizayn-bloknota-oblojka-i-vnutrenniy-blok.html" rel="noopener noreferrer">Обсудить задание</a>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Блокнот на 2026 год · макет «Партитура года»</span>
+      <h1>Две обложки. Один характер.</h1>
+      <p class="lede">Не один макет в другом цвете: у каждой обложки своя идея. Плюс корешок, титул, оборот и внутренний разворот. Всё, что уйдёт в печать.</p>
+      <div class="chips"><span class="chip">2 варианта обложки</span><span class="chip">разворот 313 × 216 мм</span><span class="chip">96 страниц</span><span class="chip">только K</span></div>
+      <div class="actions"><a class="btn primary" href="#makety">Открыть макеты</a><a class="link" href="https://www.fl.ru/projects/5531047/razrabotat-stilnyiy-dizayn-bloknota-oblojka-i-vnutrenniy-blok.html" rel="noopener noreferrer">Задать вопрос</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="paper"><img src="img/oblozhka.png" alt="Разворот обложки блокнота 2026"><span class="stamp">эскиз · Вячеслав Дерябин</span></div>
+      <div class="card-cap"><b>Разворот обложки</b><span>лицевая, корешок, оборот</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="makety">
+    <div class="section-head"><div><h2>Откройте и проверьте</h2></div>
+      <p>Переключайте части блокнота, меняйте число страниц и смотрите, как считается корешок.</p></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-view="oblozhka" class="btn on">Обложка</button>
+      <button type="button" data-view="variant_b" class="btn">Вариант 2</button>
+      <button type="button" data-view="titul" class="btn">Титул</button>
+      <button type="button" data-view="razvorot" class="btn">Разворот</button>
+      <button type="button" data-view="oborot" class="btn">Оборот</button>
+    </div>
+    <div class="work">
+      <div class="sheet"><div class="stage" id="stage"><img id="img" src="img/oblozhka.png" alt="Макет обложки"></div></div>
+      <div class="side">
+        <h3 id="vtitle">Разворот обложки</h3>
+        <p id="vnote">лицевая, корешок 5 мм, оборот</p>
+        <div class="controls">
+          <label for="pg">Страниц <input id="pg" type="number" value="96" min="32" max="320" step="8"></label>
+          <button type="button" class="btn" id="bl">Вылеты 3 мм</button>
+          <button type="button" class="btn" id="nextv">Следующий макет</button>
+        </div>
+        <div class="spec" id="spec"></div>
+      </div>
+    </div>
+    <p class="note">Это те же файлы, что пойдут в печать: текст в кривых, только чёрная краска, метки реза. Кнопка «Вылеты 3 мм» показывает полосу вылета и границу обреза.</p>
+  </section>
+
+  <section class="section" id="pechat">
+    <div class="section-head"><div><h2>Готово к печати, а не «на глаз»</h2></div></div>
+    <div class="cards">
+      <div class="card"><div class="ico">K</div><h3>Текст в кривых</h3><p>Ни одного невстроенного шрифта: файл откроется одинаково в любой типографии.</p></div>
+      <div class="card"><div class="ico">1</div><h3>Только чёрная краска</h3><p>Одна краска вместо четырёх: дешевле и проще согласовать с типографией.</p></div>
+      <div class="card"><div class="ico">+</div><h3>Вылеты и метки</h3><p>Полоса 3 мм и метки реза, чтобы после обрезки не осталось белых полей.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="sdam">
+    <div class="section-head"><div><h2>От вводных до готовых файлов</h2></div>
+      <p>Один круг правок входит в цену. Финальные файлы передаю после подтверждения и оплаты через FL.ru.</p></div>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Вводные</b><span>Формат, страницы, переплёт, требования типографии.</span></li>
+      <li><span class="n">02</span><b>Два варианта</b><span>Покажу обе обложки в течение рабочего дня.</span></li>
+      <li><span class="n">03</span><b>Правки</b><span>Один круг по замечаниям, без отдельной платы.</span></li>
+      <li><span class="n">04</span><b>Файлы</b><span>PDF в кривых, PNG-превью, метки и вылеты.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap"><span>Эскиз для согласования · Вячеслав Дерябин</span>
+  <a href="https://www.fl.ru/projects/5531047/razrabotat-stilnyiy-dizayn-bloknota-oblojka-i-vnutrenniy-blok.html" rel="noopener noreferrer">Задание на FL.ru</a></footer>
+
+<script>
+const stage = document.getElementById('stage');
+const img = document.getElementById('img');
+const spec = document.getElementById('spec');
+const VIEWS = {
+  oblozhka:  { file:'img/oblozhka.png',  w:313, h:216, title:'Разворот обложки', note:'лицевая, корешок 5 мм, оборот' },
+  variant_b: { file:'img/variant_b.png', w:154, h:216, title:'Вариант 2, «Фермата»', note:'лицевая сторона, отдельная композиция' },
+  titul:     { file:'img/titul.png',     w:148, h:210, title:'Титул', note:'первая страница блока' },
+  razvorot:  { file:'img/razvorot.png',  w:297, h:210, title:'Разворот блока', note:'планы на день и заметки, зазор в корешке' },
+  oborot:    { file:'img/oborot.png',    w:148, h:210, title:'Оборот', note:'поле под штрихкод, без рамки' }
+};
+const ORDER = Object.keys(VIEWS);
+let view = 'oblozhka', bleed = false, pages = 96;
+
+function spineMM(p){ const raw = p / 2 * 0.1; return Math.round(raw * 2) / 2; }
+
+function fit(){
+  const v = VIEWS[view];
+  const avail = Math.min(window.innerWidth - 80, 1040);
+  const scale = Math.min(2.2, avail / v.w);
+  document.documentElement.style.setProperty('--mm', scale + 'px');
+  img.src = v.file;
+  img.alt = 'Макет: ' + v.title;
+  stage.style.width = 'calc(var(--mm) * ' + (v.w + (bleed ? 6 : 0)) + ')';
+  img.style.width = 'calc(var(--mm) * ' + v.w + ')';
+  img.style.height = 'calc(var(--mm) * ' + v.h + ')';
+  document.getElementById('vtitle').textContent = v.title;
+  document.getElementById('vnote').textContent = v.note;
+}
+
+function marks(){
+  stage.querySelectorAll('.mk').forEach(n => n.remove());
+  if(!bleed) return;
+  const add = css => { const d = document.createElement('i'); d.className = 'mk'; Object.assign(d.style, css); stage.appendChild(d); };
+  const T = 'calc(var(--mm) * 3)';
+  add({left:'0',top:T,width:'calc(var(--mm) * 4)',height:'1px'});
+  add({left:T,top:'0',height:'calc(var(--mm) * 4)',width:'1px'});
+  add({right:'0',top:T,width:'calc(var(--mm) * 4)',height:'1px'});
+  add({right:T,top:'0',height:'calc(var(--mm) * 4)',width:'1px'});
+  add({left:'0',bottom:T,width:'calc(var(--mm) * 4)',height:'1px'});
+  add({left:T,bottom:'0',height:'calc(var(--mm) * 4)',width:'1px'});
+  add({right:'0',bottom:T,width:'calc(var(--mm) * 4)',height:'1px'});
+  add({right:T,bottom:'0',height:'calc(var(--mm) * 4)',width:'1px'});
+}
+
+function specOut(){
+  const v = VIEWS[view];
+  const rows = [
+    ['Файл', v.title],
+    ['Размер', v.w + ' × ' + v.h + ' мм' + (bleed ? ', вылеты 3 мм' : '')],
+    ['Состав', v.note],
+    ['Объём блока', pages + ' страниц'],
+    ['Корешок', spineMM(pages).toFixed(1) + ' мм при 80 г/м²'],
+    ['Краска', 'только K, текст в кривых']
+  ];
+  spec.innerHTML = rows.map(r => '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>').join('');
+}
+
+function setView(v){
+  view = v;
+  document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  fit(); marks(); specOut();
+}
+
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+document.getElementById('nextv').addEventListener('click', () => setView(ORDER[(ORDER.indexOf(view) + 1) % ORDER.length]));
+document.getElementById('bl').addEventListener('click', e => {
+  bleed = !bleed;
+  e.currentTarget.classList.toggle('on', bleed);
+  stage.classList.toggle('show-bleed', bleed);
+  fit(); marks(); specOut();
+});
+document.getElementById('pg').addEventListener('input', e => {
+  const n = parseInt(e.target.value, 10);
+  pages = (isNaN(n) || n < 32) ? 32 : Math.min(320, n);
+  specOut();
+});
+window.addEventListener('resize', () => { fit(); marks(); });
+fit(); specOut();
+</script>
+</body></html>

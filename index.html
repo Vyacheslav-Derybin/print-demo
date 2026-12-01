@@ -1,69 +1,73 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Вячеслав Дерябин — макеты в работе</title>
-<style>
-:root{--ink:#1c1c1c;--navy:#16233b;--gold:#b8964f;--paper:#f4f1ec;--line:#dcd5c7;--muted:#6b6459}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Georgia,serif}
-.wrap{max-width:760px;margin:0 auto;padding:56px 22px 70px}
-.kicker{font:10px/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-h1{font-size:34px;font-weight:400;line-height:1.15;margin:0 0 10px}
-.sub{color:var(--muted);font:14px/1.6 Arial,sans-serif;margin:0 0 34px}
-a.c{display:flex;gap:18px;align-items:center;background:#fffdf9;border:1px solid var(--line);
-  border-radius:4px;padding:20px;margin-bottom:14px;text-decoration:none;color:var(--ink);transition:border-color .2s}
-a.c:hover{border-color:var(--navy)}
-.thumb{flex:none;width:96px;height:96px;border-radius:3px;position:relative;overflow:hidden}
-.t1{background:#16233b}
-.t1::before{content:"";position:absolute;inset:10px;border:1px solid #b8964f}
-.t1::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#1d2b45;border-right:1px solid #2a3a57}
-.t2{background:linear-gradient(100deg,#232f47,#2c3a55 40%,#141f33)}
-.t2::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-  background-size:16px 16px}
-.t2::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;
-  background:#e6d3a6;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(184,150,79,.18)}
-.txt{min-width:0}
-.txt b{display:block;font:16px/1.3 Arial,sans-serif;font-weight:600;margin-bottom:4px}
-.txt span{display:block;font:12px/1.55 Arial,sans-serif;color:var(--muted)}
-.arrow{margin-left:auto;font:13px Arial,sans-serif;color:var(--muted);flex:none}
-footer{margin-top:34px;font:11px/1.7 Arial,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-@media(max-width:520px){
-  .wrap{padding:34px 16px 50px}
-  h1{font-size:26px}
-  a.c{padding:14px;gap:12px}
-  .thumb{width:66px;height:66px}
-  .arrow{display:none}
+<title>Вячеслав Дерябин: макеты, сценарии, свод цен</title>
+<meta name="description" content="Рабочие макеты в живом виде: блокнот под печать, сценарий экскурсии, свод цен поставщиков. Русский.">
+<style>/* Hallmark · theme: Партитура · hero: список · nav: шапка · footer: подпись · posture: restrained · surface: absolute · contrast: pass · v2.0.0 */
+:root{
+--ink:#15150f;--mid:#6d6a5f;--line:#cfcabc;--paper:#efede6;--sheet:#fbfaf6;--red:#a83232;--wash:#e4e1d8;
+--face:Georgia,"Times New Roman",serif;--ui:Helvetica,Arial,sans-serif;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s14:56px;
 }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="kicker">Два макета в работе · декабрь 2026</div>
-  <h1>Что можно потрогать</h1>
-  <p class="sub">Не картинки: переключатели, счётчики и режимы работают. Финальные PDF не выкладываю — только превью и логика макета.</p>
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--face)}
+a{color:var(--ink);text-decoration:none}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.wrap{max-width:760px;margin:0 auto;padding:var(--s10) var(--s5) var(--s14)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);
+border-bottom:1px solid var(--ink);padding-bottom:var(--s3);font:11px/1.4 var(--ui);color:var(--mid)}
+h1{font:400 clamp(28px,5vw,40px)/1.12 var(--face);margin:var(--s6) 0 var(--s2);text-wrap:balance;max-width:18ch}
+.sub{color:var(--mid);margin:0 0 var(--s8);max-width:52ch;font:14px/1.6 var(--ui)}
+a.c{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s4);align-items:center;
+padding:var(--s4) 0;border-top:1px solid var(--line)}
+a.c:last-of-type{border-bottom:1px solid var(--line)}
+a.c:hover .txt b{text-decoration:underline;text-underline-offset:3px}
+a.c:active{background:var(--wash)}
+.thumb{width:56px;height:56px;border:1px solid var(--line);background:var(--sheet);position:relative}
+.t1::before{content:"";position:absolute;inset:8px 8px auto 8px;height:22px;border:1px solid var(--ink)}
+.t1::after{content:"";position:absolute;left:8px;right:8px;top:36px;height:1px;background:var(--ink)}
+.t2::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);border-radius:50%}
+.t2::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;background:var(--red);transform:translate(-50%,-50%)}
+.t3::before{content:"";position:absolute;inset:8px;
+background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 8px}
+.txt b{display:block;font:600 16px/1.35 var(--ui);margin-bottom:var(--s1)}
+.txt span{display:block;font:12px/1.5 var(--ui);color:var(--mid)}
+.arrow{font:11px/1 var(--ui);color:var(--mid)}
+footer{margin-top:var(--s8);font:11px/1.8 var(--ui);color:var(--mid)}
+@media(max-width:560px){
+.wrap{padding:var(--s6) var(--s4) var(--s10)}
+a.c{grid-template-columns:44px minmax(0,1fr);gap:var(--s3)}
+.thumb{width:44px;height:44px}
+.arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
+</style></head><body><div class="wrap">
 
-  <a class="c" href="bloknot/">
-    <div class="thumb t1"></div>
-    <div class="txt">
-      <b>Блокнот 2026</b>
-      <span>Два варианта обложки · корешок считается от числа страниц · вылеты 3 мм и метки реза · внутренний разворот</span>
-    </div>
-    <div class="arrow">открыть →</div>
-  </a>
-
-  <a class="c" href="scenario/">
-    <div class="thumb t2"></div>
-    <div class="txt">
-      <b>Сценарий панорамной экскурсии</b>
-      <span>8 точек маршрута · речь ведущего с хронометражем · приём и «до/после» по каждому кадру</span>
-    </div>
-    <div class="arrow">открыть →</div>
-  </a>
-
-  <footer>Вячеслав Дерябин · дизайн и вёрстка · 2026</footer>
+<div class="top">
+  <span>Вячеслав Дерябин</span>
+  <span>декабрь 2026</span>
 </div>
-</body>
-</html>
+
+<h1>Что можно потрогать</h1>
+<p class="sub">Не картинки: переключатели, счётчики и режимы работают. Финальные файлы не выкладываю, только превью и логика.</p>
+
+<a class="c" href="bloknot/">
+  <div class="thumb t1"></div>
+  <div class="txt"><b>Блокнот 2026</b><span>Два варианта обложки, корешок от числа страниц, вылеты 3 мм и метки реза, внутренний разворот</span></div>
+  <span class="arrow">открыть</span>
+</a>
+
+<a class="c" href="scenario/">
+  <div class="thumb t2"></div>
+  <div class="txt"><b>Сценарий экскурсии</b><span>Восемь точек маршрута, речь ведущего с хронометражем, приём и «до/после» по каждому кадру</span></div>
+  <span class="arrow">открыть</span>
+</a>
+
+<a class="c" href="sverka/">
+  <div class="thumb t3"></div>
+  <div class="txt"><b>Свод цен поставщиков</b><span>Таблица за день: где дешевле по каждой позиции, переплата, итог экономии, лист заказа</span></div>
+  <span class="arrow">открыть</span>
+</a>
+
+<footer>Связь: t.me/Vyacheslav_Neuro</footer>
+</div></body></html>
