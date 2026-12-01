@@ -59,6 +59,11 @@ ol.list li.done .num{background:#eae3d4;border-color:#d6cdb9;color:var(--navy)}
 .hs::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#e6d3a6}
 .pano-label{position:absolute;left:18px;bottom:14px;font:10px/1 Arial,sans-serif;
   letter-spacing:.2em;text-transform:uppercase;color:#c9b78e;z-index:2}
+.wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.wm span{position:absolute;color:#fff;opacity:.08;white-space:nowrap;
+  font:700 15px/1 Arial,sans-serif;letter-spacing:.3em;transform:rotate(-18deg)}
+.pano-sign{position:absolute;right:16px;bottom:14px;font:10px/1 Arial,sans-serif;
+  letter-spacing:.12em;color:#8f9bb0;z-index:2}
 .pano-id{position:absolute;right:18px;top:14px;font:11px/1 Arial,sans-serif;color:#9aa6bb;letter-spacing:.14em;z-index:2}
 .body{padding:26px 30px 30px}
 h2{font-size:22px;font-weight:400;margin:0 0 4px}
@@ -126,7 +131,7 @@ footer{margin-top:26px;font:11px/1.7 Arial,sans-serif;color:var(--muted);
       </div>
     </section>
   </div>
-  <footer>Фрагмент: кадры 1 и 4 из восьми. Полный сценарий — маршрут, раскадровка, речь ведущего, карта критериев.</footer>
+  <footer>Фрагмент: кадры 1 и 4 из восьми. Полный сценарий — маршрут, раскадровка, речь ведущего, карта критериев. Эскиз для согласования; сдача через FL.ru.</footer>
 </div>
 
 <script>
@@ -184,6 +189,23 @@ function drawHotspots(f) {
     pano.appendChild(d);
   });
 }
+
+(function watermark() {
+  const w = document.createElement("div");
+  w.className = "wm";
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+    const s = document.createElement("span");
+    s.textContent = "ЭСКИЗ · ДЕРЯБИН";
+    s.style.left = (j * 250 - 60) + "px";
+    s.style.top = (i * 90 + 40) + "px";
+    w.appendChild(s);
+  }
+  pano.appendChild(w);
+  const sg = document.createElement("div");
+  sg.className = "pano-sign";
+  sg.textContent = "эскиз · Вячеслав Дерябин";
+  pano.appendChild(sg);
+})();
 
 function open(i) {
   const f = P[i];
