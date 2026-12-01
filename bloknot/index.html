@@ -56,7 +56,10 @@ function render(){
  const sp=(Math.round(pages/2*0.1*2)/2);
  document.documentElement.style.setProperty('--sp',sp+'mm');
  const W=mode==='cover'?313:mode==='title'?148:297;
- document.documentElement.style.setProperty('--mm',Math.min(2.1,(st.parentElement.clientWidth-8)/W)+'px');
+ const H=mode==='cover'?216:210;
+ const fitW=(st.parentElement.clientWidth-8)/W;
+ const fitH=Math.max(260,window.innerHeight-180)/H;
+ document.documentElement.style.setProperty('--mm',Math.min(3.6,fitW,fitH)+'px');
  st.className='stage '+(mode==='cover'?'cover':mode==='title'?'':'spread');
  st.style.height='';
  st.innerHTML='';
