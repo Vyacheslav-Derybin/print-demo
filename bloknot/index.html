@@ -36,7 +36,7 @@ button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .bleed{position:absolute;inset:calc(var(--mm)*-3);border:1px dashed #c0392b;pointer-events:none}
 .mk{position:absolute;background:#c0392b;pointer-events:none}
 .wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.wm span{position:absolute;color:var(--gold);opacity:.16;white-space:nowrap;font-family:Arial,sans-serif;font-weight:700;transform:rotate(-18deg);letter-spacing:.3em}
+.wm span{position:absolute;color:var(--gold);opacity:.1;white-space:nowrap;font-family:Arial,sans-serif;font-weight:700;transform:rotate(-18deg);letter-spacing:.3em}
 .wm-sign{position:absolute;right:calc(var(--mm)*6);bottom:calc(var(--mm)*5);font:calc(var(--mm)*2.4)/1 Arial,sans-serif;letter-spacing:.14em;color:#8f9bb0;z-index:5;pointer-events:none}
 .hint{max-width:640px;margin:14px auto 0;font-size:12px;color:#777}
 .spec{max-width:640px;margin:22px auto 0;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px 14px;font-size:12px}
@@ -92,12 +92,12 @@ function render(){
    st.appendChild(m)});
  }
  const wm=document.createElement('div');wm.className='wm';
- const rows=6,cols=4,wpx=st.offsetWidth,hpx=st.offsetHeight;
- const fs=Math.max(10,wpx*0.045);
+ const rows=5,cols=3,wpx=st.offsetWidth,hpx=st.offsetHeight;
+ const fs=Math.max(9,wpx*0.02);
  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
   const s=document.createElement('span');s.textContent='ЭСКИЗ · ДЕРЯБИН';
   s.style.fontSize=fs+'px';
-  s.style.left=(j*(wpx/cols)-fs)+'px';s.style.top=(i*(hpx/rows)+fs*0.6)+'px';
+  s.style.left=(j*(wpx/cols)+fs*0.8)+'px';s.style.top=(i*(hpx/rows)+fs*0.9)+'px';
   wm.appendChild(s)}
  st.appendChild(wm);
  const sg=document.createElement('div');sg.className='wm-sign';sg.textContent='эскиз · Вячеслав Дерябин';
