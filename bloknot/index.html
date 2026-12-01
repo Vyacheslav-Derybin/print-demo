@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Блокнот 2026 — макет</title>
+<style>
+:root{--mm:2px;--sp:5mm;--navy:#16233b;--gold:#b8964f;--paper:#fbf8f2}
+*{box-sizing:border-box}body{margin:0;font:13px/1.5 Arial,sans-serif;background:#e9e6e0;color:#1c1c1c}
+.bar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #ddd;padding:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{font:inherit;padding:6px 9px;border:1px solid #bbb;background:#fff;border-radius:4px;cursor:pointer}
+button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wrap{padding:26px 18px 60px;overflow:hidden}
+.stage{position:relative;margin:0 auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.2)}
+.cover{width:calc(var(--mm)*313);height:calc(var(--mm)*216)}
+.sheet{display:flex;height:100%}.p{background:var(--navy);position:relative}
+.back{width:calc(var(--mm)*154)}
+.spine{width:var(--sp);border-left:1px solid #2a3a57;border-right:1px solid #2a3a57;display:flex;align-items:center;justify-content:center}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--gold);font-size:calc(var(--mm)*2.6);letter-spacing:.18em}
+.front{width:calc(var(--mm)*154);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.frame{position:absolute;inset:calc(var(--mm)*11);border:1px solid var(--gold)}
+.t1{color:var(--gold);font-family:Georgia,serif;font-size:calc(var(--mm)*11);letter-spacing:.24em;padding-left:.24em}
+.rule{width:calc(var(--mm)*26);height:1px;background:var(--gold);margin:calc(var(--mm)*5) 0}
+.t2{color:var(--gold);font-family:Georgia,serif;font-size:calc(var(--mm)*15);letter-spacing:.12em}
+.cap{color:#8f9bb0;font-size:calc(var(--mm)*3.4);letter-spacing:.28em;margin-top:calc(var(--mm)*7)}
+/* вариант 2 */
+.v2{background:#f7f4ed}.v2 .front{justify-content:flex-end;padding-bottom:calc(var(--mm)*14)}
+.v2 .num{font-family:Georgia,serif;font-size:calc(var(--mm)*42);color:var(--navy);line-height:1}
+.v2 .cap2{font-size:calc(var(--mm)*3.2);letter-spacing:.3em;color:var(--navy);margin-bottom:calc(var(--mm)*3)}
+.v2 .band{position:absolute;left:0;right:0;bottom:0;height:calc(var(--mm)*8);background:var(--navy)}
+.v2 .spine{background:#f7f4ed}.v2 .back{background:#f7f4ed}
+/* блок */
+.page{width:calc(var(--mm)*148);height:calc(var(--mm)*210);background:var(--paper);padding:calc(var(--mm)*17) calc(var(--mm)*15)}
+.pttl{font-family:Georgia,serif;font-size:calc(var(--mm)*6.5);color:var(--navy)}
+.phr{height:1px;background:var(--navy);margin:calc(var(--mm)*4) 0 calc(var(--mm)*8)}
+.cb{display:flex;align-items:center;gap:calc(var(--mm)*4);margin-bottom:calc(var(--mm)*4.7)}
+.cb i{width:calc(var(--mm)*3.5);height:calc(var(--mm)*3.5);border:1px solid #9aa3b2;flex:none}
+.cb u{flex:1;height:1px;background:#ded8ca}
+.ln{height:1px;background:#ded8ca;margin-bottom:calc(var(--mm)*4.8)}
+.bleed{position:absolute;inset:calc(var(--mm)*-3);border:1px dashed #c0392b;pointer-events:none}
+.mk{position:absolute;background:#c0392b;pointer-events:none}
+.hint{max-width:640px;margin:14px auto 0;font-size:12px;color:#777}
+.spec{max-width:640px;margin:22px auto 0;background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px 14px;font-size:12px}
+.spec b{display:inline-block;min-width:150px;color:#555}
+</style></head><body>
+<div class="bar">
+<button id="b1" class="on">Вариант 1</button><button id="b2">Вариант 2</button>
+<button id="mC" class="on">Обложка</button><button id="mT">Титул</button><button id="mS">Разворот</button>
+<label style="margin-left:auto">Страниц <input id="pg" type="number" value="96" min="32" max="320" step="8" style="width:64px"></label>
+<button id="bl">Показать вылеты 3 мм</button>
+</div>
+<div class="wrap"><div class="stage cover" id="stage"></div>
+<div class="hint">Корешок пересчитывается по числу страниц. Переключите вылеты — увидите метки реза и границу обреза.</div>
+<div class="spec" id="spec"></div></div>
+<script>
+const st=document.getElementById('stage'),spec=document.getElementById('spec');
+let variant=1,mode='cover',bleed=false,pages=96;
+function mm(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mm'))}
+function render(){
+ const sp=(Math.round(pages/2*0.1*2)/2);
+ document.documentElement.style.setProperty('--sp',sp+'mm');
+ const W=mode==='cover'?313:mode==='title'?148:297;
+ document.documentElement.style.setProperty('--mm',Math.min(2.1,(st.parentElement.clientWidth-8)/W)+'px');
+ st.className='stage '+(mode==='cover'?'cover':mode==='title'?'':'spread');
+ st.style.height='';
+ st.innerHTML='';
+ if(mode==='cover'){
+  st.innerHTML=`<div class="sheet ${variant===2?'v2':''}">
+   <div class="p back"></div>
+   <div class="p spine"><span>БЛОКНОТ 2026</span></div>
+   <div class="p front">${variant===1?'<div class="frame"></div><div class="t1">БЛОКНОТ</div><div class="rule"></div><div class="t2">2026</div><div class="cap">ПЛАНЫ · ЗАМЕТКИ · ИДЕИ</div>':'<div class="cap2">ЕЖЕДНЕВНИК</div><div class="num">2026</div><div class="band"></div>'}</div></div>`;
+ }else if(mode==='title'){
+  st.innerHTML=`<div class="page" style="text-align:center;padding-top:calc(var(--mm)*38)">
+   <div style="width:calc(var(--mm)*18);height:1px;background:#16233b;margin:0 auto calc(var(--mm)*12)"></div>
+   <div class="pttl" style="letter-spacing:.2em">БЛОКНОТ</div>
+   <div style="font-family:Georgia,serif;font-size:calc(var(--mm)*12);color:#16233b;margin-top:calc(var(--mm)*2)">2026</div>
+   <div style="width:calc(var(--mm)*16);height:1px;background:#b8964f;margin:calc(var(--mm)*7) auto"></div>
+   <div style="font-size:calc(var(--mm)*3.2);letter-spacing:.28em;color:#7a8598">ПЛАНЫ · ЗАМЕТКИ · ИДЕИ</div></div>`;
+ }else{
+  st.innerHTML=`<div class="sheet"><div class="page"><div class="pttl">Планы на день</div><div class="phr"></div>${'<div class="cb"><i></i><u></u></div>'.repeat(14)}</div>
+  <div class="page"><div class="pttl">Заметки</div><div class="phr"></div>${'<div class="ln"></div>'.repeat(17)}</div></div>`;
+ }
+ if(bleed){
+  const b=document.createElement('div');b.className='bleed';st.appendChild(b);
+  const w=st.offsetWidth,h=st.offsetHeight,l=6;
+  [[-l,-l,'h'],[w,-l,'h'],[-l,h,'h'],[w,h,'h'],[-l,-l,'v'],[-l,h,'v'],[w,-l,'v'],[w,h,'v']].forEach(([x,y,d])=>{
+   const m=document.createElement('div');m.className='mk';
+   if(d==='h'){m.style.cssText=`left:${x}px;top:${y}px;width:12px;height:1px`}
+   else{m.style.cssText=`left:${x}px;top:${y}px;width:1px;height:12px`}
+   st.appendChild(m)});
+ }
+ spec.innerHTML=`<div><b>Формат с вылетами</b>${mode==='cover'?`${313+sp}×216 мм`:'154×216 мм'} · вылет 3 мм</div>
+ <div><b>Корешок</b>${sp} мм при ${pages} стр., 80 г/м²</div>
+ <div><b>Цвет</b>CMYK · текст K 100% · золото — плашка/фольга</div>
+ <div><b>Шрифты</b>в кривых · метки реза снаружи поля</div>`;
+}
+document.getElementById('b1').onclick=e=>{variant=1;e.target.classList.add('on');document.getElementById('b2').classList.remove('on');render()};
+document.getElementById('b2').onclick=e=>{variant=2;e.target.classList.add('on');document.getElementById('b1').classList.remove('on');render()};
+[['mC','cover'],['mT','title'],['mS','spread']].forEach(([id,m])=>document.getElementById(id).onclick=e=>{
+ mode=m;['mC','mT','mS'].forEach(x=>document.getElementById(x).classList.remove('on'));e.target.classList.add('on');render()});
+document.getElementById('bl').onclick=e=>{bleed=!bleed;e.target.classList.toggle('on');render()};
+document.getElementById('pg').oninput=e=>{pages=+e.target.value||96;render()};
+addEventListener('resize',render);render();
+</script></body></html>

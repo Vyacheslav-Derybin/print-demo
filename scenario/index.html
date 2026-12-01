@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Сценарий экскурсии — фрагмент</title>
+<style>
+body{margin:0;font:15px/1.65 Georgia,serif;background:#f4f1ec;color:#1c1c1c;padding:26px 18px}
+.w{max-width:660px;margin:0 auto}h1{font-size:20px;line-height:1.3;margin:0 0 6px}
+.meta{font:11px/1.6 Arial,sans-serif;color:#6b6b6b;margin-bottom:18px}
+.meta em{background:#f4ece0;font-style:normal;padding:1px 4px}
+.route{display:flex;gap:5px;margin:18px 0 8px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border:1px solid #bbb;background:#fff;border-radius:50%;font:12px Arial;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dot.on{background:#16233b;color:#fff;border-color:#16233b}
+.bar{height:6px;background:#ddd;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;width:0;background:#16233b;transition:width .3s}
+.tm{font:11px Arial;color:#777;margin-bottom:22px}
+.shot{display:flex;gap:16px;background:#fff;border:1px solid #e2ddd2;border-radius:6px;padding:16px}
+.col{width:150px;flex:none;font:11px/1.55 Arial;color:#555;border-left:2px solid #e6ddcd;padding-left:10px}
+.col b{display:block;font-size:9px;letter-spacing:.1em;color:#1c1c1c;margin-bottom:2px}
+.txt{flex:1;font-size:15px;line-height:1.72}
+.txt mark{background:#f6efe2}
+.cnt{font:11px Arial;color:#999;margin-top:8px}
+footer{font:11px Arial;color:#999;margin-top:24px;border-top:1px solid #ddd;padding-top:10px}
+@media(max-width:520px){.shot{flex-direction:column}.col{width:auto}.route{gap:4px}.dot{width:30px;height:30px}}
+</style></head><body><div class="w">
+<h1>Панорамная экскурсия «[Школа]»</h1>
+<div class="meta">Испытание «От стратегического видения к системной трансформации» · 12–15 мин · 8 точек · экскурсовод — <em>[кто ведёт]</em> · 360° или видео</div>
+<div class="route" id="r"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="tm" id="tm">0:00 из 15:00</div>
+<div id="shot"></div>
+<footer>Фрагмент: 2 кадра из 8. Полный сценарий — маршрут, раскадровка, озвучка, карта критериев.</footer>
+</div><script>
+const P=[
+{t:'Точка обзора',s:'1:40',v:'Панорама со 2 этажа. Фото 2019 в углу, тот же ракурс.',p:'Панорама стоит, зритель поворачивает. Хотспот на площадку.',d:'Фото держится весь кадр.',x:'«Мы стоим там, откуда четыре года назад начался этот разговор. Слева площадка, где до 2022-го не было ничего, кроме плитки и лужи после дождя. В 2019-м мы записали главное: двор — не украшение, а первое место, где ребёнок учится договариваться, а не отвоёвывать. Поэтому первое решение было не про покрытие. Мы отказались от разового благоустройства и разбили работу на четыре года: сначала зоны, потом правила пользования, потом ответственные из классов. Каждый год сдавали по одному шагу и каждый год слышали, что не так. Сегодня здесь пять сценариев — от тихих игр до сборки конструктора, и ни один не написан взрослым в одиночку.»',n:158},
+{t:'Входная группа',s:'1:30',v:'Панорама входа, хотспот на пандус и на дверной доводчик.',p:'Движение от края к двери.',d:'Фото 2019: ступени без пандуса.',x:'Доступность мы начинали не с пандуса, а с вопроса: кто из детей перестал ходить на второй этаж? Оказалось — трое. Пандус был следствием, а не началом.',n:40},
+{t:'Класс',s:'1:50',v:'Панорама класса, хотспот на мобильные парты.',p:'Медленный поворот от доски к окнам.',d:'Фото 2019: ряды парт лицом к доске.',x:'Класс перестал быть помещением для слушания. Парты на колёсах, потому что за сорок минут урок меняет три формата. Это решение стоило нам двух лет споров на педсовете.',n:46},
+{t:'STEM-мастерская',s:'1:50',v:'Панорама мастерской, хотспот на верстак и шкаф расходников.',p:'Вход из коридора, звук инструмента.',d:'Фото 2020: подсобка с коробками.',x:'Мастерская появилась не потому, что нашлись деньги. Деньги нашлись потому, что мы доказали: половина выпускников не держала инструмента. <mark>Сейчас 6 из 10 девятиклассников проходят здесь минимум один модуль</mark>, и это не кружок, а часть расписания.',n:48},
+{t:'Библиотека',s:'1:30',v:'Панорама, хотспот на выдачу и на тихие места.',p:'Без движения, только подписи.',d:'Фото 2019: столы в читальном зале.',x:'Библиотека стала местом выбора: взять, спросить, остаться одному. Норму «тихо всегда» мы отменили — она мешала половине сценариев.',n:38},
+{t:'Столовая',s:'1:20',v:'Панорама линии раздачи и зала.',p:'Один поворот, без остановок.',d:'Фото 2019: очередь в одну линию.',x:'Здесь меняли не интерьер, а процесс: две линии раздачи вместо одной срезали очередь на восемь минут. Дети перестали приходить на второй перемене.',n:36},
+{t:'Спортзал',s:'1:30',v:'Панорама зала, хотспот на разметку.',p:'Неподвижно, звук зала.',d:'Фото 2019: разметка под один вид.',x:'Разметку сделали сменной, потому что зал простаивал три дня в неделю. Загрузка выросла с 40 до 78 процентов — это не про ремонт, это про расписание.',n:40},
+{t:'Возврат к обзору',s:'1:40',v:'Та же панорама, что в кадре 1, но с новой точки.',p:'Возврат, замедление.',d:'Фото 2026 рядом с 2019.',x:'Мы вернулись туда, откуда начали, и видим: следующий шаг — не объект. Следующий шаг — расписание, в котором все эти пространства работают на урок, а не на отчёт.',n:44}];
+const r=document.getElementById('r'),shot=document.getElementById('shot'),fill=document.getElementById('fill'),tm=document.getElementById('tm');
+let done=new Set();
+const secs=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+P.forEach((p,i)=>{const d=document.createElement('button');d.className='dot';d.textContent=i+1;d.onclick=()=>open(i);r.appendChild(d)});
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function open(i){[...r.children].forEach((c,j)=>c.classList.toggle('on',j===i));done.add(i);
+ const p=P[i];shot.innerHTML=`<div class="shot"><div class="col"><b>ВИЗУАЛ</b>${p.v}<div style="height:8px"></div><b>ПРИЁМ</b>${p.p}<div style="height:8px"></div><b>ДО/ПОСЛЕ</b>${p.d}</div><div class="txt">${p.x}<div class="cnt">${p.n} слов · ${p.s}</div></div></div>`;
+ const tot=[...done].reduce((a,j)=>a+secs(P[j].s),0);fill.style.width=Math.min(100,tot/900*100)+'%';tm.textContent=fmt(tot)+' из 15:00';}
+open(0);</script></body></html>
